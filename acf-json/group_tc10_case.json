@@ -1,0 +1,370 @@
+{
+    "key": "group_tc10_case",
+    "title": "Case",
+    "fields": [
+        {
+            "key": "field_tc10_tab_case_intro",
+            "label": "Intro",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_case_client",
+            "label": "Client",
+            "name": "case_client",
+            "type": "text",
+            "instructions": "",
+            "required": 1
+        },
+        {
+            "key": "field_tc10_case_service",
+            "label": "Service",
+            "name": "case_service",
+            "type": "text",
+            "instructions": "Shown on the case card, e.g. “Integrated campaign”.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_case_summary",
+            "label": "Short summary",
+            "name": "case_summary",
+            "type": "textarea",
+            "instructions": "Used on cards and for search engines.",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_case_hero_image",
+            "label": "Campaign film or key visual — image",
+            "name": "case_hero_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_case_hero_video",
+            "label": "Campaign film or key visual — video file (optional)",
+            "name": "case_hero_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_case_hero_embed",
+            "label": "Campaign film or key visual — YouTube or Vimeo link (optional)",
+            "name": "case_hero_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_case_story",
+            "label": "Story",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_case_sections",
+            "label": "Sections",
+            "name": "case_sections",
+            "type": "flexible_content",
+            "instructions": "",
+            "required": 0,
+            "layouts": {
+                "layout_tc10_text": {
+                    "key": "layout_tc10_text",
+                    "name": "text",
+                    "label": "Text",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_tc10_sec_text_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_tc10_sec_text_body",
+                            "label": "Text",
+                            "name": "body",
+                            "type": "textarea",
+                            "instructions": "Leave a blank line between paragraphs.",
+                            "required": 0,
+                            "rows": 5,
+                            "new_lines": "wpautop"
+                        }
+                    ]
+                },
+                "layout_tc10_media_pair": {
+                    "key": "layout_tc10_media_pair",
+                    "name": "media_pair",
+                    "label": "Image pair",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_tc10_sec_pair_arrangement",
+                            "label": "Arrangement",
+                            "name": "arrangement",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "choices": {
+                                "small-left": "Small image lower left",
+                                "small-right": "Small image lower right"
+                            },
+                            "default_value": "small-left",
+                            "return_format": "value",
+                            "ui": 0,
+                            "allow_null": 0,
+                            "multiple": 0
+                        },
+                        {
+                            "key": "field_tc10_sec_pair_large_image",
+                            "label": "Large image",
+                            "name": "large_image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_tc10_sec_pair_large_video",
+                            "label": "Large — video file (optional)",
+                            "name": "large_video",
+                            "type": "file",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "url",
+                            "library": "all",
+                            "mime_types": "mp4,webm"
+                        },
+                        {
+                            "key": "field_tc10_sec_pair_large_label",
+                            "label": "Large — placeholder label",
+                            "name": "large_label",
+                            "type": "text",
+                            "instructions": "Shown only while no image is set.",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_tc10_sec_pair_small_image",
+                            "label": "Small image",
+                            "name": "small_image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_tc10_sec_pair_small_video",
+                            "label": "Small — video file (optional)",
+                            "name": "small_video",
+                            "type": "file",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "url",
+                            "library": "all",
+                            "mime_types": "mp4,webm"
+                        },
+                        {
+                            "key": "field_tc10_sec_pair_small_label",
+                            "label": "Small — placeholder label",
+                            "name": "small_label",
+                            "type": "text",
+                            "instructions": "Shown only while no image is set.",
+                            "required": 0
+                        }
+                    ]
+                },
+                "layout_tc10_highlight": {
+                    "key": "layout_tc10_highlight",
+                    "name": "highlight",
+                    "label": "Highlighted result",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_tc10_sec_hl_statement",
+                            "label": "Main figure",
+                            "name": "statement",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "placeholder": "708K+ accounts reached"
+                        },
+                        {
+                            "key": "field_tc10_sec_hl_detail",
+                            "label": "Detail",
+                            "name": "detail",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_tc10_sec_hl_label",
+                            "label": "Label",
+                            "name": "label",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        }
+                    ]
+                },
+                "layout_tc10_results": {
+                    "key": "layout_tc10_results",
+                    "name": "results",
+                    "label": "Key results",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_tc10_sec_res_heading",
+                            "label": "Heading",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_tc10_sec_res_metrics",
+                            "label": "Metrics",
+                            "name": "metrics",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "layout": "block",
+                            "button_label": "Add metric",
+                            "sub_fields": [
+                                {
+                                    "key": "field_tc10_sec_res_metric_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_tc10_sec_res_metric_value",
+                                    "label": "Result",
+                                    "name": "value",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_tc10_sec_res_metric_uplift",
+                                    "label": "Uplift (optional)",
+                                    "name": "uplift",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "placeholder": "+73%"
+                                },
+                                {
+                                    "key": "field_tc10_sec_res_metric_target",
+                                    "label": "Target (optional)",
+                                    "name": "target",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "placeholder": "Target: 1.5M"
+                                }
+                            ],
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": ""
+                        },
+                        {
+                            "key": "field_tc10_sec_res_note",
+                            "label": "Source note (optional)",
+                            "name": "note",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        }
+                    ]
+                }
+            },
+            "button_label": "Add section",
+            "min": "",
+            "max": ""
+        },
+        {
+            "key": "field_tc10_tab_case_next",
+            "label": "Next up",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_case_related",
+            "label": "Related cases",
+            "name": "case_related",
+            "type": "relationship",
+            "instructions": "Pick up to two. When empty, the two most recent other cases are shown.",
+            "required": 0,
+            "post_type": [
+                "case"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "min": "",
+            "max": 2,
+            "elements": "",
+            "taxonomy": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "case"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796825400
+}

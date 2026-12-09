@@ -1,0 +1,60 @@
+# TC10 — tema WordPress
+
+Tema próprio do site da TC10 (Touch & Camisa 10 — Creative Business Collective), feito a partir do wireframe do Figma (`c10to.fig`) e da aplicação da marca C10TO.
+
+- Sem page builder, sem etapa de build: PHP, CSS e um JS pequeno.
+- Fonte Inter hospedada no próprio site (sem chamadas ao Google, o que facilita a conformidade com o RGPD).
+- Conteúdo editável com o plugin gratuito **Secure Custom Fields** (SCF).
+- Pronto para tradução com o **Polylang** (gratuito), que só precisa ser instalado quando os idiomas forem definidos.
+
+## Instalação na Hostinger
+
+1. Instale o WordPress no domínio (ou num subdomínio de teste).
+2. No hPanel → **Avançado → Git**, conecte este repositório (`pinnacolo/tc10-theme`, branch `main`) com a pasta de destino **`public_html/wp-content/themes/tc10`**. Não use a raiz `public_html`, porque o deploy sobrescreveria o WordPress.
+3. No painel do WordPress:
+   - **Plugins → Adicionar novo**: instale e ative o **Secure Custom Fields**. Não instale o ACF, porque os dois não funcionam juntos.
+   - **Aparência → Temas**: ative o **TC10**.
+   - **Configurações → Links permanentes**: escolha **Nome do post** e salve.
+   - **Aparência → TC10 starter content → Import starter content**: cria a home, os 10 cases do wireframe e as configurações, com os textos do Figma e do portfólio.
+   - Apague o post de exemplo “Olá, mundo!”, senão ele aparece em Insights.
+4. Em **TC10 settings**, preencha o e-mail que recebe os formulários.
+
+## Onde se edita cada coisa
+
+| O quê | Onde |
+| --- | --- |
+| Textos e imagens da home | **Páginas → Home** (abas Hero, Why partner with us, Expertise, Statement, International, About us, Clients, Insights) |
+| Cases | **Cases** (aba Intro: cliente, serviço, vídeo/imagem principal; aba Story: seções de texto, pares de imagens, destaque e resultados; aba Next up) |
+| Imagem do card do case | **Imagem destacada** do case (se vazia, usa a imagem principal) |
+| Ordem dos cases | Campo **Ordem** do case (menor primeiro) |
+| Textos da página Cases, contato, newsletter, aviso legal | **TC10 settings** |
+| Menu principal e menu “Explore” do rodapé | **Aparência → Menus** (sem menu, o tema mostra os links do wireframe) |
+| Política de privacidade | **Configurações → Privacidade** |
+| Artigos de Insights | **Posts** (os 3 mais recentes aparecem na home) |
+
+A numeração dos argumentos (01, 02…) é automática. Expertise, Statement e International continuam a sequência.
+
+Enquanto um espaço de imagem estiver vazio, aparece um bloco cinza com o nome da imagem, como no wireframe.
+
+Vídeos: cada espaço de mídia aceita imagem, arquivo de vídeo (MP4/WebM, toca sem som em loop) ou link do YouTube/Vimeo (o player é carregado em modo de privacidade).
+
+## Idiomas (Polylang)
+
+O site está em inglês. Quando os idiomas forem definidos:
+
+1. Instale o **Polylang** (gratuito) e adicione os idiomas, com o inglês como padrão.
+2. Em **Idiomas → Configurações → URL**, deixe o idioma padrão **sem prefixo**, para os links atuais continuarem funcionando.
+3. Traduza a Home e cada case pelo botão “+” da lista. Cada tradução tem os seus próprios campos.
+4. Os textos de **TC10 settings** aparecem em **Idiomas → Traduções**.
+5. Os textos fixos do tema (botões, rótulos) estão em `languages/tc10.pot`. Gere os arquivos `.po`/`.mo` (por exemplo `tc10-es_ES.po`) com o Poedit e coloque-os em `languages/`.
+
+## Formulários
+
+O contato e a newsletter enviam e-mail pelo `wp_mail()` para o endereço de **TC10 settings**. Nada fica gravado no banco de dados. Se os e-mails não chegarem, crie uma conta de e-mail do domínio na Hostinger e configure o envio por SMTP (por exemplo com o plugin gratuito WP Mail SMTP).
+
+## Desenvolvimento
+
+- `acf-json/`: grupos de campos do SCF. Quando um grupo é editado no painel, o SCF grava a mudança nesta pasta. Num servidor com deploy pelo Git, faça as mudanças de campos no repositório, não no painel.
+- `assets/css/main.css`: estilos. Os tokens (cores, tamanhos, espaçamentos) estão no topo, em `:root`.
+- `assets/img/`: logos oficiais em SVG.
+- `inc/starter-content.php`: o conteúdo inicial. Pode rodar de novo: só preenche campos vazios.

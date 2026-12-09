@@ -1,0 +1,171 @@
+{
+    "key": "group_tc10_options",
+    "title": "Site settings",
+    "fields": [
+        {
+            "key": "field_tc10_tab_opt_cases",
+            "label": "Cases page",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_cases_title",
+            "label": "Title",
+            "name": "cases_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_cases_lead",
+            "label": "Lead",
+            "name": "cases_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_cases_note",
+            "label": "Line below the lead",
+            "name": "cases_note",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_cases_next_title",
+            "label": "Title of “Next up” on case pages",
+            "name": "cases_next_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_opt_contact",
+            "label": "Contact",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_contact_eyebrow",
+            "label": "Eyebrow",
+            "name": "contact_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_contact_title",
+            "label": "Title",
+            "name": "contact_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_contact_recipient",
+            "label": "Send messages to",
+            "name": "contact_recipient",
+            "type": "email",
+            "instructions": "Leave empty to use the site administrator email.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_contact_consent",
+            "label": "Consent text",
+            "name": "contact_consent",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_contact_success",
+            "label": "Message after sending",
+            "name": "contact_success",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_opt_newsletter",
+            "label": "Newsletter",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_newsletter_show",
+            "label": "Show the newsletter form in the footer",
+            "name": "newsletter_show",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "ui": 1,
+            "default_value": 1
+        },
+        {
+            "key": "field_tc10_newsletter_consent",
+            "label": "Consent text",
+            "name": "newsletter_consent",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_newsletter_success",
+            "label": "Message after subscribing",
+            "name": "newsletter_success",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_opt_legal",
+            "label": "Legal",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_legal_notice_page",
+            "label": "Legal notice page",
+            "name": "legal_notice_page",
+            "type": "page_link",
+            "instructions": "The privacy policy is set in Settings → Privacy.",
+            "required": 0,
+            "post_type": [
+                "page"
+            ],
+            "allow_null": 1,
+            "allow_archives": 0,
+            "multiple": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "tc10-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796825400
+}

@@ -1,0 +1,506 @@
+{
+    "key": "group_tc10_front_page",
+    "title": "Homepage",
+    "fields": [
+        {
+            "key": "field_tc10_tab_hero",
+            "label": "Hero",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_hero_eyebrow",
+            "label": "Eyebrow",
+            "name": "hero_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "placeholder": "TOUCH & CAMISA 10"
+        },
+        {
+            "key": "field_tc10_hero_title",
+            "label": "Title",
+            "name": "hero_title",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": "br"
+        },
+        {
+            "key": "field_tc10_hero_intro",
+            "label": "Intro line",
+            "name": "hero_intro",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_hero_link",
+            "label": "Link (e.g. View our work)",
+            "name": "hero_link",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_tc10_hero_media_image",
+            "label": "Hero media — image",
+            "name": "hero_media_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_hero_media_video",
+            "label": "Hero media — video file (optional)",
+            "name": "hero_media_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_hero_media_embed",
+            "label": "Hero media — YouTube or Vimeo link (optional)",
+            "name": "hero_media_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_why",
+            "label": "Why partner with us",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_why_title",
+            "label": "Section title",
+            "name": "why_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_why_arguments",
+            "label": "Arguments",
+            "name": "why_arguments",
+            "type": "repeater",
+            "instructions": "Numbered automatically (01, 02 …). The three arguments below continue the numbering.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add argument",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_why_arguments_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tc10_why_arguments_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 2,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
+            "key": "field_tc10_tab_expertise",
+            "label": "Expertise",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_expertise_title",
+            "label": "Title",
+            "name": "expertise_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_expertise_text",
+            "label": "Description",
+            "name": "expertise_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_capabilities",
+            "label": "Capabilities",
+            "name": "capabilities",
+            "type": "repeater",
+            "instructions": "Also listed in the footer.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add capability",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_capabilities_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tc10_capabilities_image",
+                    "label": "Image",
+                    "name": "image",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_tc10_capabilities_url",
+                    "label": "Link (optional)",
+                    "name": "url",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
+            "key": "field_tc10_tab_manifesto",
+            "label": "Statement",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_manifesto_title",
+            "label": "Title",
+            "name": "manifesto_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_manifesto_text",
+            "label": "Text",
+            "name": "manifesto_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_tab_intl",
+            "label": "International",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_intl_title",
+            "label": "Title",
+            "name": "intl_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_intl_text",
+            "label": "Text",
+            "name": "intl_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_intl_media_image",
+            "label": "Image — image",
+            "name": "intl_media_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_intl_media_video",
+            "label": "Image — video file (optional)",
+            "name": "intl_media_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_intl_media_embed",
+            "label": "Image — YouTube or Vimeo link (optional)",
+            "name": "intl_media_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_about",
+            "label": "About us",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_team_title",
+            "label": "Title",
+            "name": "team_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_team_text",
+            "label": "Text",
+            "name": "team_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 4,
+            "new_lines": "wpautop"
+        },
+        {
+            "key": "field_tc10_team_media_image",
+            "label": "Portrait image — image",
+            "name": "team_media_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_team_media_video",
+            "label": "Portrait image — video file (optional)",
+            "name": "team_media_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_team_media_embed",
+            "label": "Portrait image — YouTube or Vimeo link (optional)",
+            "name": "team_media_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_pair_one_image",
+            "label": "Photo pair — left — image",
+            "name": "pair_one_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_pair_one_video",
+            "label": "Photo pair — left — video file (optional)",
+            "name": "pair_one_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_pair_one_embed",
+            "label": "Photo pair — left — YouTube or Vimeo link (optional)",
+            "name": "pair_one_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_pair_two_image",
+            "label": "Photo pair — right (offset) — image",
+            "name": "pair_two_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_pair_two_video",
+            "label": "Photo pair — right (offset) — video file (optional)",
+            "name": "pair_two_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_pair_two_embed",
+            "label": "Photo pair — right (offset) — YouTube or Vimeo link (optional)",
+            "name": "pair_two_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_clients",
+            "label": "Clients",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_clients_title",
+            "label": "Section title",
+            "name": "clients_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_clients",
+            "label": "Clients",
+            "name": "clients",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add client",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_clients_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tc10_clients_logo",
+                    "label": "Logo",
+                    "name": "logo",
+                    "type": "image",
+                    "instructions": "SVG or PNG on a transparent background.",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_tc10_clients_url",
+                    "label": "Website (optional)",
+                    "name": "url",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
+            "key": "field_tc10_tab_insights",
+            "label": "Insights",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_insights_show",
+            "label": "Show the Insights section",
+            "name": "insights_show",
+            "type": "true_false",
+            "instructions": "Shows the three latest posts. Hidden automatically while there are no posts.",
+            "required": 0,
+            "ui": 1,
+            "default_value": 1
+        },
+        {
+            "key": "field_tc10_insights_title",
+            "label": "Section title",
+            "name": "insights_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796825400
+}
