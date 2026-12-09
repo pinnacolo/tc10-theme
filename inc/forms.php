@@ -3,7 +3,7 @@
  * Contact and newsletter forms, without a form plugin.
  *
  * Messages are sent by email to the address set in c10to settings (or the site
- * administrator). Nothing is stored in the database.
+ * administrator) and a copy is kept in the admin under Messages (inc/messages.php).
  *
  * @package tc10
  */
@@ -98,9 +98,21 @@ function tc10_handle_contact() {
 			$message,
 		)
 	);
-	$sent = wp_mail( tc10_form_recipient(), $subject, $body, array( 'Reply-To: ' . trim( $first . ' ' . $last ) . ' <' . $email . '>' ) );
+	$name       = trim( $first . ' ' . $last );
+	$message_id = tc10_store_message(
+		'contact',
+		$company ? $name . ' — ' . $company : $name,
+		$message,
+		array(
+			'email'   => $email,
+			'company' => $company,
+			'page'    => esc_url_raw( (string) wp_get_referer() ),
+		)
+	);
+	$sent = tc10_send_and_record( $message_id, tc10_form_recipient(), $subject, $body, array( 'Reply-To: ' . $name . ' <' . $email . '>' ) );
 
-	tc10_form_redirect( $sent ? 'contact-sent' : 'contact-error', 'contact' );
+	// The visitor's message is safe once it is stored, even if the email failed.
+	tc10_form_redirect( ( $sent || $message_id ) ? 'contact-sent' : 'contact-error', 'contact' );
 }
 
 /**
@@ -117,13 +129,15 @@ function tc10_handle_newsletter() {
 	if ( ! is_email( $email ) || empty( $_POST['consent'] ) ) {
 		tc10_form_redirect( 'newsletter-invalid', 'newsletter' );
 	}
-	$sent = wp_mail(
+	$message_id = tc10_store_message( 'newsletter', $email, __( 'Newsletter sign-up', 'tc10' ), array( 'email' => $email ) );
+	$sent       = tc10_send_and_record(
+		$message_id,
 		tc10_form_recipient(),
 		/* translators: %s: site name. */
 		sprintf( __( '[%s] Newsletter sign-up', 'tc10' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
 		__( 'Email', 'tc10' ) . ': ' . $email . "\n" . __( 'Consent given on', 'tc10' ) . ': ' . wp_date( 'Y-m-d H:i' )
 	);
-	tc10_form_redirect( $sent ? 'newsletter-sent' : 'newsletter-error', 'newsletter' );
+	tc10_form_redirect( ( $sent || $message_id ) ? 'newsletter-sent' : 'newsletter-error', 'newsletter' );
 }
 
 /**

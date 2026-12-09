@@ -15,6 +15,7 @@ require TC10_DIR . '/inc/setup.php';
 require TC10_DIR . '/inc/fields.php';
 require TC10_DIR . '/inc/post-types.php';
 require TC10_DIR . '/inc/template-tags.php';
+require TC10_DIR . '/inc/messages.php';
 require TC10_DIR . '/inc/forms.php';
 require TC10_DIR . '/inc/seo.php';
 require TC10_DIR . '/inc/starter-content.php';

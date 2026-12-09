@@ -67,7 +67,9 @@ O site está em inglês. Quando os idiomas forem definidos:
 
 ## Formulários
 
-O contato e a newsletter enviam e-mail pelo `wp_mail()` para o endereço de **c10to settings**. Nada fica gravado no banco de dados. Se os e-mails não chegarem, crie uma conta de e-mail do domínio na Hostinger e configure o envio por SMTP (por exemplo com o plugin gratuito WP Mail SMTP).
+O contato e a newsletter enviam e-mail pelo `wp_mail()` para o endereço de **c10to settings** e guardam uma cópia em **Mensagens** no painel, com o status do envio (entregue ao servidor ou falhou, com o erro). Assim nenhum contato se perde se o e-mail não chegar.
+
+Para o e-mail chegar de fato, o site precisa enviar por SMTP com uma caixa de e-mail real: instale o plugin gratuito **FluentSMTP** (ou WP Mail SMTP), conecte a caixa (Hostinger: `smtp.hostinger.com`, porta 465, SSL; ou Gmail/Google Workspace com senha de app) e use o e-mail de teste do plugin. O remetente deve ser o próprio e-mail dessa caixa.
 
 ## Versões e como voltar atrás
 
