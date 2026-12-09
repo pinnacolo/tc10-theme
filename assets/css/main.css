@@ -33,6 +33,7 @@
 	--c-line: rgba(0, 0, 0, 0.18);
 	--c-placeholder: #dfe3e1;
 	--c-orange: #ff9000;
+	--c-orange-text: #a85c00; /* Orange for small text on light backgrounds (4.6:1 contrast). */
 	--c-blue: #4783c4;
 	--c-dark: #000;
 	--c-on-dark: #f5f7f6;
@@ -284,11 +285,11 @@ select {
 }
 
 .eyebrow a:hover {
-	color: var(--c-orange);
+	color: var(--c-orange-text);
 }
 
 .eyebrow--number {
-	color: var(--c-orange);
+	color: var(--c-orange-text);
 	font-weight: 500;
 }
 
@@ -739,7 +740,7 @@ a:focus-visible .arrow {
 }
 
 .argument__number {
-	color: var(--c-orange);
+	color: var(--c-orange-text);
 	font-size: 12px;
 	font-weight: 500;
 	line-height: 14.8px;
@@ -890,6 +891,10 @@ a.tile__inner:hover .arrow {
 .statement .container {
 	display: grid;
 	gap: 22px;
+}
+
+.statement .eyebrow--number {
+	color: var(--c-orange);
 }
 
 .statement__title,
@@ -1102,6 +1107,50 @@ a.tile__inner:hover .arrow {
 	color: var(--c-ink);
 }
 
+/* FAQ
+   ========================================================================== */
+
+.faq__list {
+	border-bottom: 1px solid var(--c-line);
+}
+
+.faq__item {
+	border-top: 1px solid var(--c-line);
+}
+
+.faq__question {
+	position: relative;
+	padding: 24px 40px 24px 0;
+	font-size: clamp(20px, 0.196vw + 19.2px, 23px);
+	font-weight: 600;
+	line-height: 1.26;
+	list-style: none;
+	cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+	display: none;
+}
+
+.faq__question::after {
+	position: absolute;
+	top: 24px;
+	right: 4px;
+	color: var(--c-orange-text);
+	font-weight: 300;
+	content: "+";
+	transition: transform 0.3s var(--ease-reveal);
+}
+
+.faq__item[open] .faq__question::after {
+	transform: rotate(45deg);
+}
+
+.faq__answer {
+	max-width: 680px;
+	padding-bottom: 26px;
+}
+
 /* Insights
    ========================================================================== */
 
@@ -1199,7 +1248,7 @@ a.tile__inner:hover .arrow {
 }
 
 .site-footer__list a:hover {
-	color: var(--c-orange);
+	color: var(--c-orange-text);
 }
 
 .site-footer__legal {
@@ -1320,11 +1369,11 @@ a.tile__inner:hover .arrow {
 }
 
 .pagination .current {
-	color: var(--c-orange);
+	color: var(--c-orange-text);
 }
 
 .pagination a:hover {
-	color: var(--c-orange);
+	color: var(--c-orange-text);
 }
 
 /* Case page
@@ -1473,7 +1522,7 @@ a.tile__inner:hover .arrow {
 .metric__uplift {
 	grid-area: uplift;
 	align-self: center;
-	color: var(--c-orange);
+	color: var(--c-orange-text);
 	font-size: clamp(26px, 0.458vw + 24.2px, 33px);
 	font-weight: 500;
 	line-height: 1.23;

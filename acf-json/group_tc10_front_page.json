@@ -450,6 +450,55 @@
             "collapsed": ""
         },
         {
+            "key": "field_tc10_tab_faq",
+            "label": "FAQ",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_faq_title",
+            "label": "Section title",
+            "name": "faq_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_faq",
+            "label": "Questions",
+            "name": "faq",
+            "type": "repeater",
+            "instructions": "Hidden while empty. Also published as FAQ structured data.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add question",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_faq_question",
+                    "label": "Question",
+                    "name": "question",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tc10_faq_answer",
+                    "label": "Answer",
+                    "name": "answer",
+                    "type": "textarea",
+                    "instructions": "Answer in the first sentence, then add detail. Search engines and AI assistants quote these answers.",
+                    "required": 0,
+                    "rows": 4,
+                    "new_lines": "wpautop"
+                }
+            ],
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
             "key": "field_tc10_tab_insights",
             "label": "Insights",
             "name": "",
@@ -474,6 +523,35 @@
             "type": "text",
             "instructions": "",
             "required": 0
+        },
+        {
+            "key": "field_tc10_tab_seo",
+            "label": "Search & sharing",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_front_seo_description",
+            "label": "Description for search results",
+            "name": "seo_description",
+            "type": "textarea",
+            "instructions": "About 150 characters, shown under the title on Google and when the link is shared. When empty, a description is built from the content.",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_front_seo_image",
+            "label": "Image when shared",
+            "name": "seo_image",
+            "type": "image",
+            "instructions": "1200 × 630 px. When empty, the main image is used, or the default from TC10 settings.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
         }
     ],
     "location": [
@@ -502,5 +580,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796825400
+    "modified": 1796828400
 }

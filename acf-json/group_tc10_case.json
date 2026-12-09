@@ -338,6 +338,35 @@
             "max": 2,
             "elements": "",
             "taxonomy": ""
+        },
+        {
+            "key": "field_tc10_tab_case_seo",
+            "label": "Search & sharing",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_case_seo_description",
+            "label": "Description for search results",
+            "name": "seo_description",
+            "type": "textarea",
+            "instructions": "About 150 characters, shown under the title on Google and when the link is shared. When empty, a description is built from the content.",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_case_seo_image",
+            "label": "Image when shared",
+            "name": "seo_image",
+            "type": "image",
+            "instructions": "1200 × 630 px. When empty, the main image is used, or the default from TC10 settings.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
         }
     ],
     "location": [
@@ -366,5 +395,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796825400
+    "modified": 1796828400
 }

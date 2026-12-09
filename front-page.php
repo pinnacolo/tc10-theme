@@ -232,6 +232,30 @@ if ( is_array( $tc10_clients ) && $tc10_clients ) :
 <?php endif; ?>
 
 <?php
+$tc10_faq = array_filter(
+	(array) tc10_field( 'faq' ),
+	function ( $row ) {
+		return ! empty( $row['question'] ) && ! empty( $row['answer'] );
+	}
+);
+if ( $tc10_faq ) :
+	?>
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+	<div class="container split">
+		<h2 class="h2 split__aside" id="faq-title"><?php echo esc_html( tc10_field( 'faq_title' ) ? tc10_field( 'faq_title' ) : __( 'Questions and answers', 'tc10' ) ); ?></h2>
+		<div class="faq__list split__main">
+			<?php foreach ( $tc10_faq as $tc10_q ) : ?>
+				<details class="faq__item">
+					<summary class="faq__question"><?php echo esc_html( $tc10_q['question'] ); ?></summary>
+					<div class="faq__answer body-m prose"><?php echo wp_kses_post( $tc10_q['answer'] ); ?></div>
+				</details>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+<?php endif; ?>
+
+<?php
 $tc10_show_insights = tc10_field( 'insights_show' );
 $tc10_posts         = ( null === $tc10_show_insights || $tc10_show_insights )
 	? get_posts(

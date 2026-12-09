@@ -38,6 +38,23 @@ Enquanto um espaço de imagem estiver vazio, aparece um bloco cinza com o nome d
 
 Vídeos: cada espaço de mídia aceita imagem, arquivo de vídeo (MP4/WebM, toca sem som em loop) ou link do YouTube/Vimeo (o player é carregado em modo de privacidade).
 
+## SEO, GEO e AEO
+
+O tema já cuida da parte técnica, sem plugin:
+
+- **Meta description** em cada página. Vem do campo "Search & sharing" da Home e de cada case; quando ele está vazio, é montada a partir do conteúdo.
+- **Prévia de link** (Open Graph): título, descrição e imagem ao compartilhar no LinkedIn, WhatsApp etc. Sem imagem escolhida, usa `assets/img/og-default.png`.
+- **Dados estruturados** (schema.org): a organização (nome, outros nomes, descrição, área atendida, especialidades, perfis oficiais), cada case como trabalho criativo com cliente e serviço, a trilha Home › Cases › case e o FAQ.
+- **Sitemap** em `/wp-sitemap.xml`, sem expor os nomes de usuário.
+
+O que fica com a equipe:
+
+- **TC10 settings → Search & AI**: nome oficial, outros nomes, descrição da organização, área atendida e os links dos perfis oficiais (LinkedIn, Instagram, Clutch…).
+- **Home → FAQ**: perguntas e respostas que um cliente europeu faria. Responda logo na primeira frase. A seção só aparece quando tiver perguntas.
+- **Lançamento**: desmarque "Evitar que mecanismos de busca indexem este site" em Configurações → Leitura.
+
+Se um plugin de SEO (Yoast, Rank Math, SEOPress ou AIOSEO) for instalado, o tema deixa as tags por conta dele e mantém só os dados estruturados do FAQ.
+
 ## Idiomas (Polylang)
 
 O site está em inglês. Quando os idiomas forem definidos:

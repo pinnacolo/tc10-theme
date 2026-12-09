@@ -24,6 +24,8 @@
 		'.about__pair > *',
 		'.clients .h2',
 		'.clients__item',
+		'.faq .h2',
+		'.faq__item',
 		'.insights .h2',
 		'.insight-card',
 		'.insights .center',

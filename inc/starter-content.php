@@ -263,6 +263,9 @@ function tc10_starter_options() {
 		'contact_title'    => 'Get in touch',
 		'contact_consent'  => 'I have read the privacy policy.',
 		'newsletter_show'  => 1,
+		'org_alternate_names' => 'Touch & Camisa 10, Creative Business Collective',
+		'org_description'  => 'Touch & Camisa 10 is a creative business collective formed by the independent Brazilian agencies Camisa 10 and Touch. The group brings together creativity, technology, and innovation to deliver smart solutions and meaningful results for brands in Europe.',
+		'org_area_served'  => 'Europe',
 	);
 }
 

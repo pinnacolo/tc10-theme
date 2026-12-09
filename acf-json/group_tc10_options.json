@@ -127,6 +127,82 @@
             "required": 0
         },
         {
+            "key": "field_tc10_tab_opt_seo",
+            "label": "Search & AI",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_org_name",
+            "label": "Organization name",
+            "name": "org_name",
+            "type": "text",
+            "instructions": "The name search engines and AI assistants should use. Defaults to the site title.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_org_alternate_names",
+            "label": "Other names",
+            "name": "org_alternate_names",
+            "type": "text",
+            "instructions": "Comma-separated, e.g. “Touch & Camisa 10, Creative Business Collective”.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_org_description",
+            "label": "Organization description",
+            "name": "org_description",
+            "type": "textarea",
+            "instructions": "Two or three factual sentences: who you are, what you do, for whom and where. Used in structured data and as the default description.",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_org_area_served",
+            "label": "Area served",
+            "name": "org_area_served",
+            "type": "text",
+            "instructions": "e.g. “Europe”.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_org_same_as",
+            "label": "Official profiles",
+            "name": "org_same_as",
+            "type": "repeater",
+            "instructions": "LinkedIn, Instagram, Clutch, Google Business Profile… The same organization everywhere helps search engines and AI connect the dots.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add profile",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_org_same_as_url",
+                    "label": "URL",
+                    "name": "url",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
+            "key": "field_tc10_org_default_image",
+            "label": "Default image when shared",
+            "name": "org_default_image",
+            "type": "image",
+            "instructions": "1200 × 630 px.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
             "key": "field_tc10_tab_opt_legal",
             "label": "Legal",
             "name": "",
@@ -167,5 +243,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796825400
+    "modified": 1796828400
 }
