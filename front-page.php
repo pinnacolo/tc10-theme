@@ -58,7 +58,14 @@ $tc10_title = tc10_field( 'hero_title' );
 			<?php foreach ( $tc10_args as $tc10_i => $tc10_arg ) : ?>
 				<li class="argument">
 					<span class="argument__number"><?php echo esc_html( tc10_number( $tc10_i + 1 ) ); ?></span>
-					<h3 class="argument__title"><?php echo esc_html( $tc10_arg['title'] ); ?></h3>
+					<div class="argument__head">
+						<?php if ( ! empty( $tc10_arg['headline'] ) ) : ?>
+							<p class="argument__label"><?php echo esc_html( $tc10_arg['title'] ); ?></p>
+							<h3 class="argument__title"><?php echo esc_html( $tc10_arg['headline'] ); ?></h3>
+						<?php else : ?>
+							<h3 class="argument__title"><?php echo esc_html( $tc10_arg['title'] ); ?></h3>
+						<?php endif; ?>
+					</div>
 					<p class="argument__text"><?php echo esc_html( $tc10_arg['text'] ); ?></p>
 				</li>
 			<?php endforeach; ?>
@@ -67,19 +74,18 @@ $tc10_title = tc10_field( 'hero_title' );
 </section>
 <?php endif; ?>
 
-<?php if ( tc10_field( 'expertise_title' ) || $tc10_caps ) : ?>
+<?php if ( tc10_field( 'expertise_title' ) || tc10_field( 'expertise_headline' ) || $tc10_caps ) : ?>
 <section class="section expertise" id="expertise" aria-labelledby="expertise-title">
 	<div class="container split">
 		<div class="split__aside expertise__aside">
 			<div>
-				<p class="eyebrow eyebrow--number"><?php echo esc_html( tc10_number( $tc10_n + 1 ) ); ?></p>
-				<h2 class="h2" id="expertise-title"><?php echo esc_html( tc10_field( 'expertise_title' ) ); ?></h2>
+				<?php tc10_numbered_heading( $tc10_n + 1, 'expertise', 'h2', 'h2', 'expertise-title' ); ?>
 			</div>
 			<?php if ( tc10_field( 'expertise_text' ) ) : ?>
 				<p class="expertise__text"><?php echo esc_html( tc10_field( 'expertise_text' ) ); ?></p>
 			<?php endif; ?>
 		</div>
-		<ul class="tiles split__main">
+		<ul class="tiles split__main<?php echo count( $tc10_caps ) >= 7 ? ' tiles--4' : ''; ?>">
 			<?php foreach ( $tc10_caps as $tc10_cap ) : ?>
 				<li class="tile">
 					<?php
@@ -111,11 +117,10 @@ $tc10_title = tc10_field( 'hero_title' );
 </section>
 <?php endif; ?>
 
-<?php if ( tc10_field( 'manifesto_title' ) ) : ?>
+<?php if ( tc10_field( 'manifesto_title' ) || tc10_field( 'manifesto_headline' ) ) : ?>
 <section class="section statement" aria-labelledby="statement-title">
 	<div class="container">
-		<p class="eyebrow eyebrow--number"><?php echo esc_html( tc10_number( $tc10_n + 2 ) ); ?></p>
-		<h2 class="statement__title" id="statement-title"><?php echo esc_html( tc10_field( 'manifesto_title' ) ); ?></h2>
+		<?php tc10_numbered_heading( $tc10_n + 2, 'manifesto', 'h2', 'statement__title', 'statement-title' ); ?>
 		<?php if ( tc10_field( 'manifesto_text' ) ) : ?>
 			<p class="statement__text"><?php echo esc_html( tc10_field( 'manifesto_text' ) ); ?></p>
 		<?php endif; ?>
@@ -125,7 +130,7 @@ $tc10_title = tc10_field( 'hero_title' );
 
 <section class="section about" id="about" aria-label="<?php esc_attr_e( 'About us', 'tc10' ); ?>">
 	<div class="container">
-		<?php if ( tc10_field( 'intl_title' ) ) : ?>
+		<?php if ( tc10_field( 'intl_title' ) || tc10_field( 'intl_headline' ) ) : ?>
 			<div class="about__intl">
 				<?php
 				tc10_media_field(
@@ -140,8 +145,7 @@ $tc10_title = tc10_field( 'hero_title' );
 				);
 				?>
 				<div class="about__intl-text">
-					<p class="eyebrow eyebrow--number"><?php echo esc_html( tc10_number( $tc10_n + 3 ) ); ?></p>
-					<h2 class="h2"><?php echo esc_html( tc10_field( 'intl_title' ) ); ?></h2>
+					<?php tc10_numbered_heading( $tc10_n + 3, 'intl', 'h2', 'h2' ); ?>
 					<?php if ( tc10_field( 'intl_text' ) ) : ?>
 						<p class="body-l"><?php echo esc_html( tc10_field( 'intl_text' ) ); ?></p>
 					<?php endif; ?>

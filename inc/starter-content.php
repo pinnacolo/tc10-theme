@@ -18,9 +18,9 @@ defined( 'ABSPATH' ) || exit;
  */
 function tc10_starter_home() {
 	return array(
-		'hero_eyebrow'    => 'Touch & Camisa 10',
-		'hero_title'      => "Creative Business\nCollective",
-		'hero_intro'      => 'Why partner with an independent Brazilian agency group?',
+		'hero_eyebrow'    => 'Creative Business Collective',
+		'hero_title'      => "When Creativity\nMeets Technology.",
+		'hero_intro'      => 'Meet C10 and Touch, a group that brings together creativity, technology, and innovation to deliver smart solutions and meaningful results for brands.',
 		'hero_link'       => array(
 			'title'  => 'View our work',
 			'url'    => (string) get_post_type_archive_link( 'case' ),
@@ -29,36 +29,44 @@ function tc10_starter_home() {
 		'why_title'       => 'Why partner with us',
 		'why_arguments'   => array(
 			array(
-				'title' => 'Senior-Level Involvement',
+				'headline' => 'Experience At The Top.',
+				'title'    => 'Senior-Level Involvement',
 				'text'  => 'Direct access to the agency’s founders and creative leadership, ensuring senior expertise at every stage of the project.',
 			),
 			array(
-				'title' => 'Agility and Flexibility',
+				'headline' => 'Fast Thinking. Faster Acting.',
+				'title'    => 'Agility and Flexibility',
 				'text'  => 'Faster decision-making, streamlined processes, and the ability to adapt quickly to changing needs and priorities.',
 			),
 			array(
-				'title' => 'Cost-Effective Excellence',
+				'headline' => 'Big Ideas. Smart Investment.',
+				'title'    => 'Cost-Effective Excellence',
 				'text'  => 'High-quality strategic and creative work with a more efficient cost structure than many large international agencies.',
 			),
 			array(
-				'title' => 'Fresh Perspectives',
+				'headline' => 'A Different Way of Seeing.',
+				'title'    => 'Fresh Perspectives',
 				'text'  => 'A different cultural point of view that brings new ideas, unexpected insights, and creative solutions.',
 			),
 			array(
-				'title' => 'Strong Creative Culture',
+				'headline' => 'Creativity in Our DNA.',
+				'title'    => 'Strong Creative Culture',
 				'text'  => 'Brazil has a vibrant creative industry, recognized worldwide for its originality, resourcefulness, and ability to turn challenges into opportunities.',
 			),
 			array(
-				'title' => 'Tailored Solutions',
+				'headline' => 'Made Around Your Needs.',
+				'title'    => 'Tailored Solutions',
 				'text'  => 'No one-size-fits-all approach. Every strategy and execution is designed around the client’s specific goals and challenges.',
 			),
 			array(
-				'title' => 'Closer Partnerships',
+				'headline' => 'Closer by Design.',
+				'title'    => 'Closer Partnerships',
 				'text'  => 'A more personal, collaborative relationship, with direct communication and greater involvement from decision-makers.',
 			),
 		),
+		'expertise_headline' => 'Many Skills. One Vision.',
 		'expertise_title' => 'Multidisciplinary Expertise',
-		'expertise_text'  => 'Integrated capabilities across branding, advertising, digital marketing, social media, content, and performance.',
+		'expertise_text'  => tc10_campaign_expertise_text(),
 		'capabilities'    => array_map(
 			function ( $label ) {
 				return array(
@@ -67,10 +75,12 @@ function tc10_starter_home() {
 					'url'   => '',
 				);
 			},
-			array( 'Branding', 'Advertising', 'Digital marketing', 'Social media', 'Content', 'Performance' )
+			tc10_campaign_capabilities()
 		),
+		'manifesto_headline' => 'Making More With Less.',
 		'manifesto_title' => 'Resourcefulness and Problem-Solving',
 		'manifesto_text'  => 'The ability to do more with less, combining strategic thinking, creativity, and efficient resource allocation.',
+		'intl_headline'   => 'Brazilian Soul. Global Vision.',
 		'intl_title'      => 'International Mindset, Brazilian Creativity',
 		'intl_text'       => 'Global ambitions combined with a distinctive creative perspective, cultural versatility, and the ability to connect with diverse audiences.',
 		'team_title'      => 'Our team',
@@ -115,6 +125,7 @@ function tc10_starter_cases() {
 	return array(
 		array(
 			'title'    => 'Father’s Day / World Cup',
+			'agency'   => 'camisa10',
 			'client'   => 'Norwegian Seafood',
 			'service'  => 'Integrated campaign',
 			'summary'  => 'Leveraging Haaland’s popularity in Brazil to reinforce the premium positioning of Norwegian Seafood’s cod.',
@@ -161,11 +172,13 @@ function tc10_starter_cases() {
 		),
 		array(
 			'title'   => 'Porto do Açu',
+			'agency'   => 'touch',
 			'client'  => 'Porto do Açu',
 			'service' => 'Digital experience',
 		),
 		array(
 			'title'    => 'Ocean Centres',
+			'agency'   => 'camisa10',
 			'client'   => 'Ocean Centres',
 			'service'  => 'Brand and visual identity',
 			'summary'  => 'Brand and complete visual identity for a UN Global Compact programme on ocean safety and protection.',
@@ -177,11 +190,13 @@ function tc10_starter_cases() {
 		),
 		array(
 			'title'   => 'Fórmula Enel',
+			'agency'   => 'touch',
 			'client'  => 'Enel',
 			'service' => 'Internal communication / gamification',
 		),
 		array(
 			'title'    => 'Facing The Sun',
+			'agency'   => 'camisa10',
 			'client'   => 'Vichy',
 			'service'  => 'Creative activation',
 			'summary'  => 'Customized packaging that showed the effects of UV rays on unprotected skin.',
@@ -197,6 +212,7 @@ function tc10_starter_cases() {
 		),
 		array(
 			'title'    => 'Trust Is Everything',
+			'agency'   => 'camisa10',
 			'client'   => 'Silimed',
 			'service'  => 'Integrated campaign',
 			'summary'  => 'A 360° campaign built around the concept of “Trust” and female empowerment.',
@@ -227,11 +243,13 @@ function tc10_starter_cases() {
 		),
 		array(
 			'title'   => 'Sapore',
+			'agency'   => 'touch',
 			'client'  => 'Sapore',
 			'service' => 'Corporate website',
 		),
 		array(
 			'title'    => 'New Technologies Swiss',
+			'agency'   => 'camisa10',
 			'client'   => 'New Technologies Swiss',
 			'service'  => 'Brand identity',
 			'summary'  => 'A clean, minimalist identity for a Swiss engineering solutions company.',
@@ -242,6 +260,7 @@ function tc10_starter_cases() {
 		),
 		array(
 			'title'   => 'Porto de Luanda',
+			'agency'   => 'touch',
 			'client'  => 'Porto de Luanda',
 			'service' => 'Corporate website',
 		),
@@ -265,7 +284,8 @@ function tc10_starter_options() {
 		'newsletter_show'  => 1,
 		'org_name'         => 'c10to',
 		'org_alternate_names' => 'Touch & Camisa 10, Creative Business Collective',
-		'org_description'  => 'c10to (Touch & Camisa 10) is a creative business collective formed by the independent Brazilian agencies Camisa 10 and Touch. The group brings together creativity, technology, and innovation to deliver smart solutions and meaningful results for brands in Europe.',
+		'org_description'  => tc10_campaign_org_description(),
+		'org_parents'      => tc10_campaign_parents(),
 		'org_area_served'  => 'Europe',
 	);
 }
@@ -325,6 +345,7 @@ function tc10_import_starter_content() {
 		$fields = array(
 			'case_client'   => $case['client'],
 			'case_service'  => $case['service'],
+			'case_agency'   => $case['agency'] ?? '',
 			'case_summary'  => $case['summary'] ?? '',
 			'case_sections' => $case['sections'] ?? array(),
 		);
@@ -431,5 +452,7 @@ function tc10_starter_screen() {
 	echo '<form method="post">';
 	wp_nonce_field( 'tc10_import' );
 	submit_button( __( 'Import starter content', 'tc10' ), 'primary', 'tc10_import' );
-	echo '</form></div>';
+	echo '</form>';
+	tc10_content_update_panel();
+	echo '</div>';
 }

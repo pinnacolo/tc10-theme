@@ -27,8 +27,12 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</p>
 			<h1 class="display case-hero__title" id="case-title"><?php the_title(); ?></h1>
-			<?php if ( $tc10_client ) : ?>
+			<?php if ( $tc10_client && 0 !== strcasecmp( $tc10_client, get_the_title() ) ) : ?>
 				<p class="case-hero__client"><?php echo esc_html( $tc10_client ); ?></p>
+			<?php endif; ?>
+			<?php if ( tc10_case_agency( $tc10_id ) ) : ?>
+				<?php /* translators: %s: agency name. */ ?>
+				<p class="case-hero__credit"><?php echo esc_html( sprintf( __( 'Work by %s', 'tc10' ), tc10_case_agency( $tc10_id ) ) ); ?></p>
 			<?php endif; ?>
 			<?php
 			tc10_media_field(

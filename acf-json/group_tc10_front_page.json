@@ -103,11 +103,19 @@
             "button_label": "Add argument",
             "sub_fields": [
                 {
+                    "key": "field_tc10_why_arguments_headline",
+                    "label": "Headline",
+                    "name": "headline",
+                    "type": "text",
+                    "instructions": "The campaign line, e.g. “Experience At The Top.”",
+                    "required": 0
+                },
+                {
                     "key": "field_tc10_why_arguments_title",
-                    "label": "Title",
+                    "label": "Label",
                     "name": "title",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Short descriptive name, e.g. “Senior-Level Involvement”.",
                     "required": 0
                 },
                 {
@@ -134,8 +142,16 @@
             "endpoint": 0
         },
         {
+            "key": "field_tc10_expertise_headline",
+            "label": "Headline",
+            "name": "expertise_headline",
+            "type": "text",
+            "instructions": "The campaign line, e.g. “Many Skills. One Vision.”",
+            "required": 0
+        },
+        {
             "key": "field_tc10_expertise_title",
-            "label": "Title",
+            "label": "Label",
             "name": "expertise_title",
             "type": "text",
             "instructions": "",
@@ -202,8 +218,16 @@
             "endpoint": 0
         },
         {
+            "key": "field_tc10_manifesto_headline",
+            "label": "Headline",
+            "name": "manifesto_headline",
+            "type": "text",
+            "instructions": "The campaign line, e.g. “Making More With Less.”",
+            "required": 0
+        },
+        {
             "key": "field_tc10_manifesto_title",
-            "label": "Title",
+            "label": "Label",
             "name": "manifesto_title",
             "type": "text",
             "instructions": "",
@@ -228,8 +252,16 @@
             "endpoint": 0
         },
         {
+            "key": "field_tc10_intl_headline",
+            "label": "Headline",
+            "name": "intl_headline",
+            "type": "text",
+            "instructions": "The campaign line, e.g. “Brazilian Soul. Global Vision.”",
+            "required": 0
+        },
+        {
             "key": "field_tc10_intl_title",
-            "label": "Title",
+            "label": "Label",
             "name": "intl_title",
             "type": "text",
             "instructions": "",
@@ -580,5 +612,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796828400
+    "modified": 1796830800
 }

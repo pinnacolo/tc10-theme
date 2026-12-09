@@ -265,3 +265,48 @@ function tc10_capabilities() {
 	}
 	return is_array( $rows ) ? $rows : array();
 }
+
+/**
+ * Number, label and headline of one of the ten arguments shown as its own section
+ * (08 Expertise, 09 Statement, 10 International). With a campaign headline, the label
+ * moves next to the number and the headline becomes the title.
+ *
+ * @param int    $number  Argument number.
+ * @param string $prefix  Field prefix (expertise, manifesto, intl).
+ * @param string $tag     Heading tag.
+ * @param string $class   Heading class.
+ * @param string $id      Heading id.
+ */
+function tc10_numbered_heading( $number, $prefix, $tag = 'h2', $class = 'h2', $id = '' ) {
+	$label    = (string) tc10_field( $prefix . '_title' );
+	$headline = (string) tc10_field( $prefix . '_headline' );
+	$title    = $headline ? $headline : $label;
+	echo '<p class="eyebrow eyebrow--number">' . esc_html( tc10_number( $number ) );
+	if ( $headline && $label ) {
+		echo ' <span class="eyebrow__label">' . esc_html( $label ) . '</span>';
+	}
+	echo '</p>';
+	printf(
+		'<%1$s class="%2$s"%3$s>%4$s</%1$s>',
+		tag_escape( $tag ),
+		esc_attr( $class ),
+		$id ? ' id="' . esc_attr( $id ) . '"' : '',
+		esc_html( $title )
+	);
+}
+
+/**
+ * Name of the partner agency that did a case.
+ *
+ * @param int $post_id Case ID.
+ * @return string Empty when not set.
+ */
+function tc10_case_agency( $post_id ) {
+	$names = array(
+		'camisa10' => 'Camisa 10',
+		'touch'    => 'Touch',
+		'both'     => 'Camisa 10 & Touch',
+	);
+	$value = (string) tc10_field( 'case_agency', $post_id );
+	return $names[ $value ] ?? '';
+}

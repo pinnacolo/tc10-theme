@@ -27,6 +27,24 @@
             "required": 0
         },
         {
+            "key": "field_tc10_case_agency",
+            "label": "Agency",
+            "name": "case_agency",
+            "type": "select",
+            "instructions": "Which partner agency did the work. Shown on the case page.",
+            "required": 0,
+            "choices": {
+                "camisa10": "Camisa 10",
+                "touch": "Touch",
+                "both": "Camisa 10 & Touch"
+            },
+            "allow_null": 1,
+            "return_format": "value",
+            "ui": 0,
+            "multiple": 0,
+            "default_value": ""
+        },
+        {
             "key": "field_tc10_case_summary",
             "label": "Short summary",
             "name": "case_summary",
@@ -395,5 +413,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796828400
+    "modified": 1796830800
 }

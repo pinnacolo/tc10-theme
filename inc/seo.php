@@ -188,6 +188,19 @@ add_action(
 			}
 			$knows = array_values( array_filter( wp_list_pluck( tc10_capabilities(), 'label' ) ) );
 
+			$parents = array();
+			foreach ( ( $opt ? (array) get_field( 'org_parents', 'option' ) : array() ) as $row ) {
+				if ( ! empty( $row['name'] ) ) {
+					$parents[] = array_filter(
+						array(
+							'@type' => 'Organization',
+							'name'  => $row['name'],
+							'url'   => $row['url'] ?? '',
+						)
+					);
+				}
+			}
+
 			$graph[] = array_filter(
 				array(
 					'@type'         => 'Organization',
@@ -205,6 +218,7 @@ add_action(
 					'areaServed'    => $opt ? (string) get_field( 'org_area_served', 'option' ) : '',
 					'knowsAbout'    => $knows,
 					'sameAs'        => $same_as,
+					'parentOrganization' => $parents,
 				)
 			);
 			$graph[] = array(
@@ -228,7 +242,17 @@ add_action(
 						'description' => tc10_seo_description(),
 						'genre'       => (string) tc10_field( 'case_service' ),
 						'image'       => $image['url'],
-						'creator'     => array( '@id' => $org ),
+						'creator'     => array_values(
+							array_filter(
+								array(
+									array( '@id' => $org ),
+									tc10_case_agency( get_the_ID() ) ? array(
+										'@type' => 'Organization',
+										'name'  => tc10_case_agency( get_the_ID() ),
+									) : null,
+								)
+							)
+						),
 						'about'       => $client ? array(
 							'@type' => 'Organization',
 							'name'  => $client,

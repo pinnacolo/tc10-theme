@@ -69,6 +69,12 @@ O site está em inglês. Quando os idiomas forem definidos:
 
 O contato e a newsletter enviam e-mail pelo `wp_mail()` para o endereço de **c10to settings**. Nada fica gravado no banco de dados. Se os e-mails não chegarem, crie uma conta de e-mail do domínio na Hostinger e configure o envio por SMTP (por exemplo com o plugin gratuito WP Mail SMTP).
 
+## Versões e como voltar atrás
+
+- **Código**: a versão original, feita a partir do Figma, está guardada na branch `v1-figma` do GitHub. Para voltar a ela, na Hostinger → Git, troque a branch de `main` para `v1-figma` e reimplante. Para retomar a versão atual, volte para `main`.
+- **Textos**: em **Aparência → c10to starter content → Campaign update**, o botão "Apply campaign update" guarda os textos atuais antes de trocar. O botão "Restore texts saved on…" devolve exatamente o que havia antes.
+- **Segurança extra**: antes de qualquer mudança grande, gere um backup em hPanel → Backups.
+
 ## Desenvolvimento
 
 - `acf-json/`: grupos de campos do SCF. Quando um grupo é editado no painel, o SCF grava a mudança nesta pasta. Num servidor com deploy pelo Git, faça as mudanças de campos no repositório, não no painel.

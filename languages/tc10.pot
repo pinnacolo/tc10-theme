@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09 15:03+0000\n"
+"POT-Creation-Date: 2026-12-09 15:56+0000\n"
 "X-Domain: tc10\n"
 
 #: 404.php:15
@@ -81,39 +81,39 @@ msgstr ""
 msgid "Why partner with us"
 msgstr ""
 
-#: front-page.php:126 inc/setup.php:127
+#: front-page.php:131 inc/setup.php:127
 msgid "About us"
 msgstr ""
 
-#: front-page.php:135
+#: front-page.php:140
 msgid "International / institutional photo"
 msgstr ""
 
-#: front-page.php:154
+#: front-page.php:158
 msgid "Our team"
 msgstr ""
 
-#: front-page.php:164
+#: front-page.php:168
 msgid "Team / portrait image"
 msgstr ""
 
-#: front-page.php:179 front-page.php:189
+#: front-page.php:183 front-page.php:193
 msgid "Team / working environment"
 msgstr ""
 
-#: front-page.php:206
+#: front-page.php:210
 msgid "Clients"
 msgstr ""
 
-#: front-page.php:245
+#: front-page.php:249
 msgid "Questions and answers"
 msgstr ""
 
-#: front-page.php:274 index.php:25
+#: front-page.php:278 index.php:25
 msgid "Insights"
 msgstr ""
 
-#: front-page.php:283
+#: front-page.php:287
 msgid "View all articles"
 msgstr ""
 
@@ -151,7 +151,13 @@ msgstr ""
 msgid "Cases"
 msgstr ""
 
-#: single-case.php:38
+#. translators: %s: agency name.  ?>
+#: single-case.php:35
+#, php-format
+msgid "Work by %s"
+msgstr ""
+
+#: single-case.php:42
 msgid "Campaign film / video"
 msgstr ""
 
@@ -173,6 +179,36 @@ msgstr ""
 
 #: template-parts/contact.php:61
 msgid "Submit"
+msgstr ""
+
+#. translators: %d: number of fields.
+#: inc/content-updates.php:203
+#, php-format
+msgid "Campaign update applied to %d fields. The previous texts are saved below."
+msgstr ""
+
+#. translators: %d: number of fields.
+#: inc/content-updates.php:208
+#, php-format
+msgid "Restored %d fields to the texts from before the update."
+msgstr ""
+
+#: inc/content-updates.php:213
+msgid "Campaign update (December 2026)"
+msgstr ""
+
+#: inc/content-updates.php:214
+msgid "Adds the campaign headlines to the ten arguments, the new hero, the Product & Technology and Data & AI capabilities, the agency of each case and the new organization description. The texts it replaces are saved first, so the update can be undone."
+msgstr ""
+
+#: inc/content-updates.php:217
+msgid "Apply campaign update"
+msgstr ""
+
+#. translators: %s: date and time.
+#: inc/content-updates.php:223
+#, php-format
+msgid "Restore texts saved on %s"
 msgstr ""
 
 #: inc/fields.php:39 inc/fields.php:40
@@ -288,25 +324,25 @@ msgstr ""
 msgid "Footer — Explore"
 msgstr ""
 
-#: inc/starter-content.php:392 inc/starter-content.php:393 inc/starter-content.php:408
+#: inc/starter-content.php:413 inc/starter-content.php:414 inc/starter-content.php:429
 msgid "c10to starter content"
 msgstr ""
 
-#: inc/starter-content.php:411
+#: inc/starter-content.php:432
 msgid "Activate the Secure Custom Fields plugin first."
 msgstr ""
 
 #. translators: 1: items created, 2: fields filled.
-#: inc/starter-content.php:422
+#: inc/starter-content.php:443
 #, php-format
 msgid "Done: %1$d items created and %2$d fields filled."
 msgstr ""
 
-#: inc/starter-content.php:430
+#: inc/starter-content.php:451
 msgid "Creates the homepage, the ten cases from the wireframe and the site settings, with the texts from the Figma file and the portfolio. Fields that already have content are never changed, so it is safe to run again."
 msgstr ""
 
-#: inc/starter-content.php:433
+#: inc/starter-content.php:454
 msgid "Import starter content"
 msgstr ""
 

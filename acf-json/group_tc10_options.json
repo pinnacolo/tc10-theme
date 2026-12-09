@@ -169,6 +169,37 @@
             "required": 0
         },
         {
+            "key": "field_tc10_org_parents",
+            "label": "Partner agencies",
+            "name": "org_parents",
+            "type": "repeater",
+            "instructions": "The agencies behind the joint venture.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add agency",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_org_parents_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tc10_org_parents_url",
+                    "label": "Website",
+                    "name": "url",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
             "key": "field_tc10_org_same_as",
             "label": "Official profiles",
             "name": "org_same_as",
@@ -243,5 +274,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796828400
+    "modified": 1796830800
 }

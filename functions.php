@@ -18,3 +18,4 @@ require TC10_DIR . '/inc/template-tags.php';
 require TC10_DIR . '/inc/forms.php';
 require TC10_DIR . '/inc/seo.php';
 require TC10_DIR . '/inc/starter-content.php';
+require TC10_DIR . '/inc/content-updates.php';
