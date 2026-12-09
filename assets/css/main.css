@@ -1503,6 +1503,70 @@ a.tile__inner:hover .arrow {
 	gap: 24px;
 }
 
+/* Motion: page-top entrance and scroll reveal
+   The top of each page rises in on load (CSS only). Further down, main.js marks the
+   elements that are still below the screen with [data-reveal] and reveals them in
+   staggered groups as they scroll into view. Nothing is hidden without JavaScript or
+   when the visitor prefers reduced motion (the .has-reveal class is then not set).
+   ========================================================================== */
+
+:root {
+	--ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+	--reveal-distance: 32px;
+}
+
+@keyframes tc10-rise {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 28px, 0);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > * {
+	animation: tc10-rise 1.2s var(--ease-reveal) both;
+}
+
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > :nth-child(2) {
+	animation-delay: 0.1s;
+}
+
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > :nth-child(3) {
+	animation-delay: 0.2s;
+}
+
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > :nth-child(4) {
+	animation-delay: 0.3s;
+}
+
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > :nth-child(n + 5) {
+	animation-delay: 0.4s;
+}
+
+.has-reveal [data-reveal] {
+	transition:
+		opacity 1.1s var(--ease-reveal) var(--reveal-delay, 0ms),
+		transform 1.1s var(--ease-reveal) var(--reveal-delay, 0ms);
+	will-change: opacity, transform;
+}
+
+.has-reveal [data-reveal]:not(.is-revealed) {
+	opacity: 0;
+	transform: translate3d(0, var(--reveal-distance), 0);
+}
+
+.has-reveal [data-reveal] :is(img, video) {
+	transition: transform 1.6s var(--ease-reveal) var(--reveal-delay, 0ms);
+}
+
+.has-reveal [data-reveal]:not(.is-revealed) :is(img, video) {
+	transform: scale(1.06);
+}
+
 /* Generic pages and articles
    ========================================================================== */
 

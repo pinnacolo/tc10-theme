@@ -81,6 +81,18 @@ add_action(
 );
 
 /**
+ * Turns on the scroll reveal animations before the page paints, unless the visitor asked
+ * for reduced motion. Without JavaScript nothing is hidden.
+ */
+add_action(
+	'wp_head',
+	function () {
+		echo "<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('has-reveal');}</script>\n";
+	},
+	0
+);
+
+/**
  * Remove emoji scripts: not needed and they slow the page down.
  */
 add_action(
