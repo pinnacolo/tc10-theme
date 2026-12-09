@@ -1,7 +1,7 @@
 <?php
 /**
  * Starter content: fills the site with the content of the Figma wireframe and the
- * C10 portfolio, in one click (Appearance → TC10 starter content).
+ * C10 portfolio, in one click (Appearance → c10to starter content).
  *
  * Safe to run more than once: it creates missing pages and cases, and only fills
  * fields that are still empty. It never overwrites what the team has edited.
@@ -263,8 +263,9 @@ function tc10_starter_options() {
 		'contact_title'    => 'Get in touch',
 		'contact_consent'  => 'I have read the privacy policy.',
 		'newsletter_show'  => 1,
+		'org_name'         => 'c10to',
 		'org_alternate_names' => 'Touch & Camisa 10, Creative Business Collective',
-		'org_description'  => 'Touch & Camisa 10 is a creative business collective formed by the independent Brazilian agencies Camisa 10 and Touch. The group brings together creativity, technology, and innovation to deliver smart solutions and meaningful results for brands in Europe.',
+		'org_description'  => 'c10to (Touch & Camisa 10) is a creative business collective formed by the independent Brazilian agencies Camisa 10 and Touch. The group brings together creativity, technology, and innovation to deliver smart solutions and meaningful results for brands in Europe.',
 		'org_area_served'  => 'Europe',
 	);
 }
@@ -382,14 +383,14 @@ function tc10_import_starter_content() {
 }
 
 /**
- * Admin screen: Appearance → TC10 starter content.
+ * Admin screen: Appearance → c10to starter content.
  */
 add_action(
 	'admin_menu',
 	function () {
 		add_theme_page(
-			__( 'TC10 starter content', 'tc10' ),
-			__( 'TC10 starter content', 'tc10' ),
+			__( 'c10to starter content', 'tc10' ),
+			__( 'c10to starter content', 'tc10' ),
 			'edit_theme_options',
 			'tc10-starter',
 			'tc10_starter_screen'
@@ -404,7 +405,7 @@ function tc10_starter_screen() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
-	echo '<div class="wrap"><h1>' . esc_html__( 'TC10 starter content', 'tc10' ) . '</h1>';
+	echo '<div class="wrap"><h1>' . esc_html__( 'c10to starter content', 'tc10' ) . '</h1>';
 
 	if ( ! function_exists( 'update_field' ) ) {
 		echo '<div class="notice notice-error"><p>' . esc_html__( 'Activate the Secure Custom Fields plugin first.', 'tc10' ) . '</p></div></div>';

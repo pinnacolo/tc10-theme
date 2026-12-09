@@ -36,8 +36,8 @@ add_action(
 		if ( function_exists( 'acf_add_options_page' ) ) {
 			acf_add_options_page(
 				array(
-					'page_title' => __( 'TC10 settings', 'tc10' ),
-					'menu_title' => __( 'TC10 settings', 'tc10' ),
+					'page_title' => __( 'c10to settings', 'tc10' ),
+					'menu_title' => __( 'c10to settings', 'tc10' ),
 					'menu_slug'  => 'tc10-settings',
 					'capability' => 'edit_theme_options',
 					'icon_url'   => 'dashicons-admin-site-alt3',
@@ -92,7 +92,7 @@ add_action(
 		}
 		printf(
 			'<div class="notice notice-warning"><p>%s</p></div>',
-			esc_html__( 'The TC10 theme needs the free Secure Custom Fields plugin (Plugins → Add New → “Secure Custom Fields”) to edit the site content.', 'tc10' )
+			esc_html__( 'The c10to theme needs the free Secure Custom Fields plugin (Plugins → Add New → “Secure Custom Fields”) to edit the site content.', 'tc10' )
 		);
 	}
 );
@@ -177,7 +177,7 @@ add_action(
 		foreach ( tc10_translatable_options() as $name ) {
 			$value = get_field( $name, 'option' );
 			if ( is_string( $value ) && '' !== $value ) {
-				pll_register_string( $name, $value, 'TC10', strlen( $value ) > 80 );
+				pll_register_string( $name, $value, 'c10to', strlen( $value ) > 80 );
 			}
 		}
 	}

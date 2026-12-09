@@ -165,7 +165,7 @@ add_action(
 
 /**
  * Structured data (schema.org JSON-LD), so search engines and AI assistants read who
- * TC10 is, what each case is about and the answers in the FAQ without guessing.
+ * c10to is, what each case is about and the answers in the FAQ without guessing.
  */
 add_action(
 	'wp_head',

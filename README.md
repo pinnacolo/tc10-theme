@@ -1,6 +1,6 @@
-# TC10 — tema WordPress
+# c10to — tema WordPress
 
-Tema próprio do site da TC10 (Touch & Camisa 10 — Creative Business Collective), feito a partir do wireframe do Figma (`c10to.fig`) e da aplicação da marca C10TO.
+Tema próprio do site da c10to (Touch & Camisa 10 — Creative Business Collective), feito a partir do wireframe do Figma (`c10to.fig`) e da aplicação da marca C10TO.
 
 - Sem page builder, sem etapa de build: PHP, CSS e um JS pequeno.
 - Fonte Inter hospedada no próprio site (sem chamadas ao Google, o que facilita a conformidade com o RGPD).
@@ -13,11 +13,11 @@ Tema próprio do site da TC10 (Touch & Camisa 10 — Creative Business Collectiv
 2. No hPanel → **Avançado → Git**, conecte este repositório (`pinnacolo/tc10-theme`, branch `main`) com a pasta de destino **`public_html/wp-content/themes/tc10`**. Não use a raiz `public_html`, porque o deploy sobrescreveria o WordPress.
 3. No painel do WordPress:
    - **Plugins → Adicionar novo**: instale e ative o **Secure Custom Fields**. Não instale o ACF, porque os dois não funcionam juntos.
-   - **Aparência → Temas**: ative o **TC10**.
+   - **Aparência → Temas**: ative o **c10to**.
    - **Configurações → Links permanentes**: escolha **Nome do post** e salve.
-   - **Aparência → TC10 starter content → Import starter content**: cria a home, os 10 cases do wireframe e as configurações, com os textos do Figma e do portfólio.
+   - **Aparência → c10to starter content → Import starter content**: cria a home, os 10 cases do wireframe e as configurações, com os textos do Figma e do portfólio.
    - Apague o post de exemplo “Olá, mundo!”, senão ele aparece em Insights.
-4. Em **TC10 settings**, preencha o e-mail que recebe os formulários.
+4. Em **c10to settings**, preencha o e-mail que recebe os formulários.
 
 ## Onde se edita cada coisa
 
@@ -27,7 +27,7 @@ Tema próprio do site da TC10 (Touch & Camisa 10 — Creative Business Collectiv
 | Cases | **Cases** (aba Intro: cliente, serviço, vídeo/imagem principal; aba Story: seções de texto, pares de imagens, destaque e resultados; aba Next up) |
 | Imagem do card do case | **Imagem destacada** do case (se vazia, usa a imagem principal) |
 | Ordem dos cases | Campo **Ordem** do case (menor primeiro) |
-| Textos da página Cases, contato, newsletter, aviso legal | **TC10 settings** |
+| Textos da página Cases, contato, newsletter, aviso legal | **c10to settings** |
 | Menu principal e menu “Explore” do rodapé | **Aparência → Menus** (sem menu, o tema mostra os links do wireframe) |
 | Política de privacidade | **Configurações → Privacidade** |
 | Artigos de Insights | **Posts** (os 3 mais recentes aparecem na home) |
@@ -49,7 +49,7 @@ O tema já cuida da parte técnica, sem plugin:
 
 O que fica com a equipe:
 
-- **TC10 settings → Search & AI**: nome oficial, outros nomes, descrição da organização, área atendida e os links dos perfis oficiais (LinkedIn, Instagram, Clutch…).
+- **c10to settings → Search & AI**: nome oficial, outros nomes, descrição da organização, área atendida e os links dos perfis oficiais (LinkedIn, Instagram, Clutch…).
 - **Home → FAQ**: perguntas e respostas que um cliente europeu faria. Responda logo na primeira frase. A seção só aparece quando tiver perguntas.
 - **Lançamento**: desmarque "Evitar que mecanismos de busca indexem este site" em Configurações → Leitura.
 
@@ -62,12 +62,12 @@ O site está em inglês. Quando os idiomas forem definidos:
 1. Instale o **Polylang** (gratuito) e adicione os idiomas, com o inglês como padrão.
 2. Em **Idiomas → Configurações → URL**, deixe o idioma padrão **sem prefixo**, para os links atuais continuarem funcionando.
 3. Traduza a Home e cada case pelo botão “+” da lista. Cada tradução tem os seus próprios campos.
-4. Os textos de **TC10 settings** aparecem em **Idiomas → Traduções**.
+4. Os textos de **c10to settings** aparecem em **Idiomas → Traduções**.
 5. Os textos fixos do tema (botões, rótulos) estão em `languages/tc10.pot`. Gere os arquivos `.po`/`.mo` (por exemplo `tc10-es_ES.po`) com o Poedit e coloque-os em `languages/`.
 
 ## Formulários
 
-O contato e a newsletter enviam e-mail pelo `wp_mail()` para o endereço de **TC10 settings**. Nada fica gravado no banco de dados. Se os e-mails não chegarem, crie uma conta de e-mail do domínio na Hostinger e configure o envio por SMTP (por exemplo com o plugin gratuito WP Mail SMTP).
+O contato e a newsletter enviam e-mail pelo `wp_mail()` para o endereço de **c10to settings**. Nada fica gravado no banco de dados. Se os e-mails não chegarem, crie uma conta de e-mail do domínio na Hostinger e configure o envio por SMTP (por exemplo com o plugin gratuito WP Mail SMTP).
 
 ## Desenvolvimento
 

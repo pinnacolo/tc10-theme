@@ -2,7 +2,7 @@
 /**
  * Contact and newsletter forms, without a form plugin.
  *
- * Messages are sent by email to the address set in TC10 settings (or the site
+ * Messages are sent by email to the address set in c10to settings (or the site
  * administrator). Nothing is stored in the database.
  *
  * @package tc10
