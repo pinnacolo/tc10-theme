@@ -1046,6 +1046,10 @@ a.tile__inner:hover .arrow {
 	gap: 18px;
 }
 
+.about__team-text .text-link {
+	justify-self: start;
+}
+
 .about__team-media {
 	aspect-ratio: 405 / 530;
 }

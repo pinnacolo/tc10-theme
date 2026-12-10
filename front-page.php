@@ -159,6 +159,9 @@ $tc10_title = tc10_field( 'hero_title' );
 				<?php if ( tc10_field( 'team_text' ) ) : ?>
 					<div class="body-m"><?php echo wp_kses_post( tc10_field( 'team_text' ) ); ?></div>
 				<?php endif; ?>
+				<?php if ( tc10_team_url() ) : ?>
+					<a class="text-link" href="<?php echo esc_url( tc10_team_url() ); ?>"><?php echo esc_html( tc10_field( 'team_link_text' ) ?? __( 'Meet the team', 'tc10' ) ); ?> <span class="arrow" aria-hidden="true">→</span></a>
+				<?php endif; ?>
 			</div>
 			<?php
 			tc10_media_field(

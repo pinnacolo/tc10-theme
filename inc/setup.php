@@ -109,8 +109,8 @@ add_action(
  * @return array<int, array{label: string, url: string}>
  */
 function tc10_default_nav_items() {
-	$home = home_url( '/' );
-	return array(
+	$home  = home_url( '/' );
+	$items = array(
 		array(
 			'label' => __( 'Why partner with us', 'tc10' ),
 			'url'   => $home . '#why',
@@ -127,7 +127,12 @@ function tc10_default_nav_items() {
 			'label' => __( 'About us', 'tc10' ),
 			'url'   => $home . '#about',
 		),
+		tc10_team_url() ? array(
+			'label' => __( 'Our team', 'tc10' ),
+			'url'   => tc10_team_url(),
+		) : null,
 	);
+	return array_values( array_filter( $items ) );
 }
 
 /**

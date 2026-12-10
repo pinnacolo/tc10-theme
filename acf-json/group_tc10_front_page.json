@@ -334,6 +334,15 @@
             "new_lines": "wpautop"
         },
         {
+            "key": "field_tc10_team_link_text",
+            "label": "Link to the Our team page — text",
+            "name": "team_link_text",
+            "type": "text",
+            "instructions": "Shown below the text, linking to the page that uses the “Our team” template. Empty: “Meet the team”.",
+            "required": 0,
+            "placeholder": "Meet the team"
+        },
+        {
             "key": "field_tc10_team_media_image",
             "label": "Portrait image — image",
             "name": "team_media_image",
@@ -612,5 +621,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796830800
+    "modified": 1797000600
 }

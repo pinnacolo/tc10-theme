@@ -55,17 +55,11 @@ if ( ! isset( $args['contact'] ) || false !== $args['contact'] ) {
 				tc10_nav(
 					'footer',
 					'site-footer__list',
-					array_filter(
+					array(
 						array(
-							tc10_team_url() ? array(
-								'label' => __( 'Our team', 'tc10' ),
-								'url'   => tc10_team_url(),
-							) : null,
-							array(
-								'label' => __( 'Contact', 'tc10' ),
-								'url'   => '#contact',
-							),
-						)
+							'label' => __( 'Contact', 'tc10' ),
+							'url'   => '#contact',
+						),
 					)
 				);
 				?>

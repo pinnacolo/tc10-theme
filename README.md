@@ -23,7 +23,7 @@ Tema próprio do site da c10to (Touch & Camisa 10 — Creative Business Collecti
 
 | O quê | Onde |
 | --- | --- |
-| Textos e imagens da home | **Páginas → Home** (abas Hero, Why partner with us, Expertise, Statement, International, About us, Clients, Insights) |
+| Textos e imagens da home | **Páginas → Home** (abas Hero, Why partner with us, Expertise, Statement, International, About us, Clients, Insights). Em About us, o campo do link “Meet the team →” leva à página Our team |
 | Cases | **Cases** (aba Intro: cliente, serviço, vídeo/imagem principal; aba Story: seções de texto, pares de imagens, destaque e resultados; aba Next up) |
 | Imagem do card do case | **Imagem destacada** do case (se vazia, usa a imagem principal) |
 | Ordem dos cases | Campo **Ordem** do case (menor primeiro) |
@@ -31,7 +31,7 @@ Tema próprio do site da c10to (Touch & Camisa 10 — Creative Business Collecti
 | Página Our team | **Páginas → Our team** (modelo "Our team"): abertura, perfis (foto, nome, cargo, bio, LinkedIn) e "Working together" |
 | Ícones de redes sociais do rodapé | **c10to settings → Social media** (rede + link; sem link preenchido, os ícones não aparecem) |
 | Textos da página Cases, contato, newsletter, aviso legal | **c10to settings** |
-| Menu principal e menu “Explore” do rodapé | **Aparência → Menus** (sem menu, o tema mostra os links do wireframe, com Our team no rodapé) |
+| Menu principal e menu “Explore” do rodapé | **Aparência → Menus** (sem menu, o tema mostra os links do wireframe, com Our team no topo, no menu mobile e no rodapé. Com um menu escolhido, inclua Our team nele) |
 | Links dos blocos de Expertise da home | **Páginas → Home → Expertise**, campo **Link** de cada item (a importação liga cada um à página de mesmo nome) |
 | Política de privacidade | **Configurações → Privacidade** |
 | Artigos de Insights | **Posts** (os 3 mais recentes aparecem na home) |
