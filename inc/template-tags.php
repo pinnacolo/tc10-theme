@@ -86,11 +86,19 @@ function tc10_media( $args ) {
 	$embed = $a['embed'] ? tc10_embed_src( $a['embed'] ) : '';
 
 	if ( $embed ) {
+		// The player only loads after consent for embedded videos (inc/consent.php, assets/js/consent.js).
+		$provider = false !== strpos( $embed, 'vimeo' ) ? 'Vimeo' : 'YouTube';
 		printf(
-			'<div class="%1$s media--embed"><iframe src="%2$s" title="%3$s" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>',
+			'<div class="%1$s media--embed"><iframe data-consent-src="%2$s" title="%3$s" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'
+			. '<div class="embed-consent"><p>%4$s</p><div class="embed-consent__actions"><button type="button" class="button" data-consent-accept="media">%5$s</button>'
+			. '<button type="button" class="link-button" data-cc="show-preferencesModal">%6$s</button></div></div></div>',
 			esc_attr( $class ),
 			esc_url( $embed ),
-			esc_attr( $a['title'] ? $a['title'] : __( 'Video', 'tc10' ) )
+			esc_attr( $a['title'] ? $a['title'] : __( 'Video', 'tc10' ) ),
+			/* translators: %s: YouTube or Vimeo. */
+			esc_html( sprintf( __( 'This video is hosted on %s, which may set cookies when it plays.', 'tc10' ), $provider ) ),
+			esc_html__( 'Play video', 'tc10' ),
+			esc_html__( 'Cookie settings', 'tc10' )
 		);
 		return;
 	}

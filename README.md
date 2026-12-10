@@ -42,6 +42,17 @@ Enquanto um espaço de imagem estiver vazio, aparece um bloco cinza com o nome d
 
 Vídeos: cada espaço de mídia aceita imagem, arquivo de vídeo (MP4/WebM, toca sem som em loop) ou link do YouTube/Vimeo (o player é carregado em modo de privacidade).
 
+## Cookies (RGPD)
+
+O aviso de cookies é do próprio tema, com a biblioteca open source **CookieConsent v3** (MIT, em `assets/vendor/cookieconsent/`, não editar). O visual do c10to fica em `assets/css/consent.css` e a configuração e os textos em `inc/consent.php`.
+
+- Na primeira visita aparece o aviso, com **Accept all** e **Reject all** do mesmo peso e **Customize**. A escolha fica guardada por 6 meses no cookie `cc_cookie`.
+- **Vídeos do YouTube/Vimeo** só carregam depois do consentimento (categoria "Embedded videos"). Antes disso, o espaço mostra um aviso com **Play video**.
+- O link **Cookie settings** no rodapé reabre as preferências a qualquer momento.
+- O aviso traz o link da **Política de privacidade** (Configurações → Privacidade). Ela precisa descrever esses cookies.
+- **Para adicionar Analytics ou outro script**: imprima o script como `<script type="text/plain" data-category="analytics">…</script>` e inclua a categoria com o filtro `tc10_consent_categories` (exemplo em `inc/consent.php`). Depois, aumente `TC10_CONSENT_REVISION` para que todos respondam de novo.
+- Os textos estão em inglês e passam pelo arquivo de tradução do tema (Polylang, quando os idiomas forem definidos).
+
 ## Links permanentes
 
 Se /cases/ ou as páginas de case derem "não encontrado", o tema agora regrava os endereços sozinho na visita seguinte. Se ainda assim acontecer, **Configurações → Links permanentes → Salvar** resolve (foi o que aconteceu em 10/12/2026, depois da troca de domínio).

@@ -99,6 +99,7 @@ if ( ! isset( $args['contact'] ) || false !== $args['contact'] ) {
 			<?php if ( $tc10_legal ) : ?>
 				<a href="<?php echo esc_url( $tc10_legal ); ?>"><?php esc_html_e( 'Legal notice', 'tc10' ); ?></a>
 			<?php endif; ?>
+			<?php tc10_consent_link(); ?>
 		</div>
 	</div>
 </footer>
