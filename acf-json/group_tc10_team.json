@@ -1,0 +1,293 @@
+{
+    "key": "group_tc10_team",
+    "title": "Our team page",
+    "fields": [
+        {
+            "key": "field_tc10_tab_team_opening",
+            "label": "Opening",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_team_eyebrow",
+            "label": "Eyebrow",
+            "name": "team_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "placeholder": "About us"
+        },
+        {
+            "key": "field_tc10_team_summary",
+            "label": "Summary",
+            "name": "team_summary",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_tab_team_people",
+            "label": "Profiles",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_team_section_title",
+            "label": "Title",
+            "name": "team_section_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_team_lead",
+            "label": "Line below the title",
+            "name": "team_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_team_profiles",
+            "label": "Profiles",
+            "name": "team_profiles",
+            "type": "repeater",
+            "instructions": "Four per row on large screens. Publish a profile only with the person’s permission.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add profile",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_tc10_team_profiles_name",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_team_profiles_portrait",
+                    "label": "Portrait",
+                    "name": "portrait",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_tc10_team_profiles_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tc10_team_profiles_role",
+                    "label": "Role",
+                    "name": "role",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tc10_team_profiles_bio",
+                    "label": "Short biography",
+                    "name": "bio",
+                    "type": "textarea",
+                    "instructions": "35–55 words.",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_tc10_team_profiles_linkedin",
+                    "label": "LinkedIn (optional)",
+                    "name": "linkedin",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0
+                }
+            ]
+        },
+        {
+            "key": "field_tc10_tab_team_work",
+            "label": "Working together",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_team_work_one_image",
+            "label": "Large photo — image",
+            "name": "team_work_one_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_team_work_one_video",
+            "label": "Large photo — video file (optional)",
+            "name": "team_work_one_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_team_work_one_embed",
+            "label": "Large photo — YouTube or Vimeo link (optional)",
+            "name": "team_work_one_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_team_work_one_label",
+            "label": "Large photo — placeholder label",
+            "name": "team_work_one_label",
+            "type": "text",
+            "instructions": "Shown in the grey block while no image or video is set.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_team_work_eyebrow",
+            "label": "Eyebrow",
+            "name": "team_work_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_team_work_title",
+            "label": "Title",
+            "name": "team_work_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_team_work_text",
+            "label": "Text",
+            "name": "team_work_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_team_work_link_text",
+            "label": "Link text",
+            "name": "team_work_link_text",
+            "type": "text",
+            "instructions": "Links to the Expertise section of the homepage.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_team_work_two_image",
+            "label": "Second photo — image",
+            "name": "team_work_two_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_team_work_two_video",
+            "label": "Second photo — video file (optional)",
+            "name": "team_work_two_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_team_work_two_embed",
+            "label": "Second photo — YouTube or Vimeo link (optional)",
+            "name": "team_work_two_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_team_work_two_label",
+            "label": "Second photo — placeholder label",
+            "name": "team_work_two_label",
+            "type": "text",
+            "instructions": "Shown in the grey block while no image or video is set.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_team_seo",
+            "label": "Search & sharing",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_team_seo_description",
+            "label": "Description for search results",
+            "name": "seo_description",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_team_seo_image",
+            "label": "Image when shared",
+            "name": "seo_image",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "template-our-team.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797000000
+}

@@ -22,10 +22,13 @@ if ( ! isset( $args['contact'] ) || false !== $args['contact'] ) {
 
 <footer class="site-footer">
 	<div class="container">
-		<a class="site-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<?php tc10_logo( 'logo-full' ); ?>
-			<span class="screen-reader-text"><?php bloginfo( 'name' ); ?></span>
-		</a>
+		<div class="site-footer__brand">
+			<a class="site-footer__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<?php tc10_logo( 'logo-full' ); ?>
+				<span class="screen-reader-text"><?php bloginfo( 'name' ); ?></span>
+			</a>
+			<?php tc10_social_links(); ?>
+		</div>
 
 		<div class="site-footer__columns">
 			<?php $tc10_caps = tc10_capabilities(); ?>
@@ -52,11 +55,17 @@ if ( ! isset( $args['contact'] ) || false !== $args['contact'] ) {
 				tc10_nav(
 					'footer',
 					'site-footer__list',
-					array(
+					array_filter(
 						array(
-							'label' => __( 'Contact', 'tc10' ),
-							'url'   => '#contact',
-						),
+							tc10_team_url() ? array(
+								'label' => __( 'Our team', 'tc10' ),
+								'url'   => tc10_team_url(),
+							) : null,
+							array(
+								'label' => __( 'Contact', 'tc10' ),
+								'url'   => '#contact',
+							),
+						)
 					)
 				);
 				?>

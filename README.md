@@ -15,7 +15,7 @@ Tema próprio do site da c10to (Touch & Camisa 10 — Creative Business Collecti
    - **Plugins → Adicionar novo**: instale e ative o **Secure Custom Fields**. Não instale o ACF, porque os dois não funcionam juntos.
    - **Aparência → Temas**: ative o **c10to**.
    - **Configurações → Links permanentes**: escolha **Nome do post** e salve.
-   - **Aparência → c10to starter content → Import starter content**: cria a home, os 10 cases do wireframe e as configurações, com os textos do Figma e do portfólio.
+   - **Aparência → c10to starter content → Import starter content**: cria a home, os 10 cases do wireframe, as 8 páginas de Expertise, a página Our team e as configurações, com os textos do Figma e do portfólio.
    - Apague o post de exemplo “Olá, mundo!”, senão ele aparece em Insights.
 4. Em **c10to settings**, preencha o e-mail que recebe os formulários.
 
@@ -27,8 +27,12 @@ Tema próprio do site da c10to (Touch & Camisa 10 — Creative Business Collecti
 | Cases | **Cases** (aba Intro: cliente, serviço, vídeo/imagem principal; aba Story: seções de texto, pares de imagens, destaque e resultados; aba Next up) |
 | Imagem do card do case | **Imagem destacada** do case (se vazia, usa a imagem principal) |
 | Ordem dos cases | Campo **Ordem** do case (menor primeiro) |
+| Páginas de Expertise (`/expertise/branding/` etc.) | **Expertise** (abas Opening, Point of view, What we do, Selected work, Connected expertise). O case em destaque e as duas páginas relacionadas são escolhidos na própria página |
+| Página Our team | **Páginas → Our team** (modelo "Our team"): abertura, perfis (foto, nome, cargo, bio, LinkedIn) e "Working together" |
+| Ícones de redes sociais do rodapé | **c10to settings → Social media** (rede + link; sem link preenchido, os ícones não aparecem) |
 | Textos da página Cases, contato, newsletter, aviso legal | **c10to settings** |
-| Menu principal e menu “Explore” do rodapé | **Aparência → Menus** (sem menu, o tema mostra os links do wireframe) |
+| Menu principal e menu “Explore” do rodapé | **Aparência → Menus** (sem menu, o tema mostra os links do wireframe, com Our team no rodapé) |
+| Links dos blocos de Expertise da home | **Páginas → Home → Expertise**, campo **Link** de cada item (a importação liga cada um à página de mesmo nome) |
 | Política de privacidade | **Configurações → Privacidade** |
 | Artigos de Insights | **Posts** (os 3 mais recentes aparecem na home) |
 
@@ -37,6 +41,10 @@ A numeração dos argumentos (01, 02…) é automática. Expertise, Statement e 
 Enquanto um espaço de imagem estiver vazio, aparece um bloco cinza com o nome da imagem, como no wireframe.
 
 Vídeos: cada espaço de mídia aceita imagem, arquivo de vídeo (MP4/WebM, toca sem som em loop) ou link do YouTube/Vimeo (o player é carregado em modo de privacidade).
+
+## Links permanentes
+
+Se /cases/ ou as páginas de case derem "não encontrado", o tema agora regrava os endereços sozinho na visita seguinte. Se ainda assim acontecer, **Configurações → Links permanentes → Salvar** resolve (foi o que aconteceu em 10/12/2026, depois da troca de domínio).
 
 ## SEO, GEO e AEO
 
@@ -49,7 +57,7 @@ O tema já cuida da parte técnica, sem plugin:
 
 O que fica com a equipe:
 
-- **c10to settings → Search & AI**: nome oficial, outros nomes, descrição da organização, área atendida e os links dos perfis oficiais (LinkedIn, Instagram, Clutch…).
+- **c10to settings → Search & AI**: nome oficial, outros nomes, descrição da organização, área atendida e os links dos perfis oficiais (LinkedIn, Instagram, Clutch…). Os links de **Social media** entram nessa lista automaticamente.
 - **Home → FAQ**: perguntas e respostas que um cliente europeu faria. Responda logo na primeira frase. A seção só aparece quando tiver perguntas.
 - **Lançamento**: desmarque "Evitar que mecanismos de busca indexem este site" em Configurações → Leitura.
 

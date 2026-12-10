@@ -626,19 +626,66 @@ a:focus-visible .arrow {
 	transform: scaleX(1);
 }
 
+.site-header__cta {
+	flex: none;
+}
+
 .site-header__toggle {
 	display: none;
-	margin-left: auto;
-	padding: 4px 0;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-right: -12px;
+	padding: 0;
 	border: 0;
 	background: none;
-	font-size: 15px;
-	line-height: 18px;
+	color: var(--c-ink);
 	cursor: pointer;
 }
 
-.site-header__toggle-close {
-	display: none;
+/* Three lines (20 × 14) that turn into a cross when the menu is open. */
+.burger,
+.burger::before,
+.burger::after,
+.burger > span {
+	display: block;
+	width: 20px;
+	height: 2px;
+	background: currentColor;
+	transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.burger {
+	position: relative;
+	background: none;
+}
+
+.burger::before,
+.burger::after {
+	position: absolute;
+	left: 0;
+	content: "";
+}
+
+.burger::before {
+	top: -6px;
+}
+
+.burger::after {
+	top: 6px;
+}
+
+.menu-open .burger > span {
+	opacity: 0;
+}
+
+.menu-open .burger::before {
+	transform: translateY(6px) rotate(45deg);
+}
+
+.menu-open .burger::after {
+	transform: translateY(-6px) rotate(-45deg);
 }
 
 @media (max-width: 899px) {
@@ -646,8 +693,12 @@ a:focus-visible .arrow {
 		height: 26px;
 	}
 
+	.site-header__cta {
+		margin-left: auto;
+	}
+
 	.site-header__toggle {
-		display: block;
+		display: grid;
 	}
 
 	.site-nav {
@@ -671,14 +722,6 @@ a:focus-visible .arrow {
 
 	.menu-open .site-nav {
 		display: flex;
-	}
-
-	.menu-open .site-header__toggle-open {
-		display: none;
-	}
-
-	.menu-open .site-header__toggle-close {
-		display: inline;
 	}
 
 	.site-nav__list {
@@ -1259,8 +1302,36 @@ a.tile__inner:hover .arrow {
 	gap: 32px;
 }
 
+.site-footer__brand {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 44px;
+}
+
 .site-footer__logo {
 	justify-self: start;
+}
+
+.social {
+	display: flex;
+	gap: 8px;
+	margin-right: -11px;
+}
+
+.social__link {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	color: var(--c-ink);
+	transition: color 0.2s ease;
+}
+
+.social__link:hover,
+.social__link:focus-visible {
+	color: var(--c-orange-text);
 }
 
 .site-footer__logo .logo {
@@ -1605,6 +1676,408 @@ a.tile__inner:hover .arrow {
 	gap: 24px;
 }
 
+/* Expertise pages and Our team
+   Figma page "TC10 — 9 new pages · desktop + mobile" (revision 02).
+   ========================================================================== */
+
+.eyebrow--muted {
+	color: var(--c-muted);
+}
+
+.display--page {
+	font-size: clamp(44px, 1.699vw + 37.4px, 70px);
+}
+
+.h2--page {
+	font-size: clamp(30px, 0.588vw + 27.7px, 39px);
+}
+
+.h4 {
+	font-size: clamp(22px, 0.196vw + 21.2px, 25px);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.arrow--back {
+	color: var(--c-orange);
+}
+
+a:hover .arrow--back,
+a:focus-visible .arrow--back {
+	transform: translateX(-4px);
+}
+
+.ratio-5x3 {
+	aspect-ratio: 5 / 3;
+}
+
+.ratio-4x5 {
+	aspect-ratio: 4 / 5;
+}
+
+.ratio-wide {
+	aspect-ratio: 1200 / 672;
+}
+
+.ratio-vertical {
+	aspect-ratio: 384 / 600;
+}
+
+/* Opening */
+
+.page-opening {
+	padding-top: clamp(67px, 1.895vw + 59.6px, 96px);
+	padding-bottom: clamp(27px, 0.719vw + 24.2px, 38px);
+}
+
+.page-opening--short {
+	padding-bottom: clamp(18px, 0.392vw + 16.5px, 24px);
+}
+
+.page-opening .container {
+	display: grid;
+	gap: clamp(20px, 0.327vw + 18.7px, 25px);
+}
+
+.page-opening__summary {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px 24px;
+}
+
+.page-opening__summary .body-l {
+	max-width: 840px;
+}
+
+.page-opening__media {
+	margin-top: 1px;
+}
+
+/* Point of view */
+
+.page-narrative {
+	padding-block: clamp(42px, 1.176vw + 37.4px, 60px) clamp(49px, 1.373vw + 43.6px, 70px);
+}
+
+.page-narrative .container {
+	display: grid;
+	gap: 22px;
+}
+
+/* What we do */
+
+.scope {
+	padding-block: clamp(41px, 1.111vw + 36.7px, 58px) clamp(55px, 1.503vw + 49.1px, 78px);
+}
+
+.scope__aside {
+	display: grid;
+	gap: 14px;
+}
+
+.scope__aside .h2 {
+	margin-bottom: 0;
+}
+
+.scope__list {
+	border-top: 1px solid var(--c-line);
+}
+
+.scope__item {
+	display: grid;
+	grid-template-columns: 280fr 496fr;
+	column-gap: 24px;
+	row-gap: 9px;
+	padding-block: 22px 24px;
+	border-bottom: 1px solid var(--c-line);
+}
+
+/* Selected work */
+
+.featured-work {
+	display: grid;
+	gap: 24px;
+	padding-block: clamp(50px, 1.438vw + 44.4px, 72px) clamp(53px, 1.503vw + 47.1px, 76px);
+}
+
+.featured-work__text {
+	display: grid;
+	gap: 16px;
+	justify-items: start;
+}
+
+.featured-work__text .h2,
+.featured-work__text .body-l {
+	justify-self: stretch;
+}
+
+.featured-work__media {
+	display: grid;
+	gap: 24px;
+}
+
+.media-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.media-row--wide {
+	grid-template-columns: 800fr 384fr;
+}
+
+.media-row--wide .media-row__narrow {
+	aspect-ratio: auto;
+}
+
+.media-row--social {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	align-items: center;
+}
+
+.media-row__text {
+	display: grid;
+	gap: 16px;
+}
+
+/* Connected expertise */
+
+.connected {
+	padding-block: clamp(43px, 1.242vw + 38.2px, 62px) clamp(63px, 1.765vw + 56.1px, 90px);
+}
+
+.connected .container {
+	display: grid;
+	gap: 28px;
+	justify-items: start;
+}
+
+.connected .container > .h2,
+.connected__list {
+	justify-self: stretch;
+}
+
+.connected__list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 28px 16px;
+}
+
+.connected__item {
+	display: grid;
+	align-content: start;
+	justify-items: start;
+	gap: 12px;
+	padding-top: 13px;
+	border-top: 1px solid var(--c-line);
+}
+
+/* Our team */
+
+.team {
+	padding-block: clamp(28px, 0.784vw + 24.9px, 40px) clamp(55px, 1.503vw + 49.1px, 78px);
+}
+
+.team .container {
+	display: grid;
+	gap: clamp(24px, 0.523vw + 22px, 32px);
+}
+
+.team__head {
+	display: grid;
+	gap: 32px;
+	max-width: 840px;
+}
+
+.team__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 32px 16px;
+}
+
+.profile {
+	display: grid;
+	align-content: start;
+	gap: 8px;
+}
+
+.profile__portrait {
+	aspect-ratio: 288 / 449;
+}
+
+.profile__text {
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+}
+
+.profile__name {
+	font-size: clamp(18px, 0.327vw + 16.7px, 23px);
+	font-weight: 600;
+	line-height: 1.22;
+}
+
+.profile__role {
+	color: var(--c-muted);
+	font-size: clamp(14px, 0.131vw + 13.5px, 16px);
+	line-height: 1.38;
+}
+
+.profile__bio {
+	font-size: clamp(14px, 0.065vw + 13.7px, 15px);
+	line-height: 1.47;
+}
+
+.profile__link {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 18px;
+}
+
+.profile__link .arrow {
+	color: var(--c-orange);
+}
+
+/* Working together */
+
+.together {
+	padding-block: clamp(42px, 1.176vw + 37.4px, 60px) clamp(59px, 1.699vw + 52.4px, 85px);
+}
+
+.together__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-areas:
+		"one text"
+		"one link"
+		". two";
+	grid-template-rows: auto auto auto;
+	gap: 0 16px;
+	align-items: start;
+}
+
+.together__one {
+	grid-area: one;
+	aspect-ratio: 592 / 400;
+}
+
+.together__text {
+	display: grid;
+	gap: 22px;
+	grid-area: text;
+	align-self: end;
+	max-width: 552px;
+	padding-top: 40px;
+}
+
+.together__text .eyebrow {
+	margin-bottom: -6px;
+}
+
+.together__link {
+	grid-area: link;
+	justify-self: start;
+	margin-top: 22px;
+}
+
+.together__two {
+	grid-area: two;
+	margin-top: 24px;
+	aspect-ratio: 592 / 340;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+	.team__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.page-opening__summary {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.scope__item {
+		grid-template-columns: 1fr;
+	}
+
+	.featured-work__media,
+	.media-row {
+		gap: 24px;
+	}
+
+	.media-row,
+	.media-row--wide {
+		grid-template-columns: 1fr;
+	}
+
+	.media-row--wide .media-row__narrow {
+		aspect-ratio: 342 / 300;
+	}
+
+	.media-row--social {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.media-row--social .media-row__text {
+		grid-column: 1 / -1;
+		margin-top: 12px;
+	}
+
+	.connected__list {
+		grid-template-columns: 1fr;
+	}
+
+	.team__grid {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+
+	.profile {
+		grid-template-columns: 126px minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	.profile__portrait {
+		aspect-ratio: 126 / 196;
+	}
+
+	.profile__portrait.media--placeholder {
+		padding: 12px;
+		font-size: 10px;
+		line-height: 14px;
+	}
+
+	.together__grid {
+		grid-template-columns: 1fr;
+		grid-template-areas:
+			"text"
+			"one"
+			"two"
+			"link";
+		gap: 24px;
+	}
+
+	.together__text {
+		padding-top: 0;
+	}
+
+	.together__one,
+	.together__two {
+		margin-top: 0;
+		aspect-ratio: 5 / 3;
+	}
+
+	.together__link {
+		margin-top: 0;
+	}
+}
+
 /* Motion: page-top entrance and scroll reveal
    The top of each page rises in on load (CSS only). Further down, main.js marks the
    elements that are still below the screen with [data-reveal] and reveals them in
@@ -1629,23 +2102,23 @@ a.tile__inner:hover .arrow {
 	}
 }
 
-.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > * {
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing, .page-opening) .container > * {
 	animation: tc10-rise 1.2s var(--ease-reveal) both;
 }
 
-.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > :nth-child(2) {
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing, .page-opening) .container > :nth-child(2) {
 	animation-delay: 0.1s;
 }
 
-.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > :nth-child(3) {
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing, .page-opening) .container > :nth-child(3) {
 	animation-delay: 0.2s;
 }
 
-.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > :nth-child(4) {
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing, .page-opening) .container > :nth-child(4) {
 	animation-delay: 0.3s;
 }
 
-.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing) .container > :nth-child(n + 5) {
+.has-reveal :is(.hero, .case-hero, .cases-list, .article, .listing, .page-opening) .container > :nth-child(n + 5) {
 	animation-delay: 0.4s;
 }
 

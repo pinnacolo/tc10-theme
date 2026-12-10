@@ -24,15 +24,16 @@ defined( 'ABSPATH' ) || exit;
 			<span class="screen-reader-text"><?php bloginfo( 'name' ); ?></span>
 		</a>
 
-		<button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-			<span class="site-header__toggle-open"><?php esc_html_e( 'Menu', 'tc10' ); ?></span>
-			<span class="site-header__toggle-close"><?php esc_html_e( 'Close', 'tc10' ); ?></span>
-		</button>
-
 		<nav class="site-nav" id="site-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'tc10' ); ?>">
 			<?php tc10_nav( 'primary', 'site-nav__list' ); ?>
-			<a class="button site-nav__cta" href="#contact"><?php esc_html_e( 'Get in touch', 'tc10' ); ?></a>
 		</nav>
+
+		<a class="button site-header__cta" href="#contact"><?php esc_html_e( 'Get in touch', 'tc10' ); ?></a>
+
+		<button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+			<span class="burger" aria-hidden="true"><span></span></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'tc10' ); ?></span>
+		</button>
 	</div>
 </header>
 

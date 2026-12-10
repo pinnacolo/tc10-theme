@@ -59,7 +59,7 @@ add_filter(
 		if ( ! $post ) {
 			return $use;
 		}
-		if ( 'case' === $post->post_type ) {
+		if ( in_array( $post->post_type, array( 'case', 'expertise' ), true ) || 'template-our-team.php' === get_page_template_slug( $post ) ) {
 			return false;
 		}
 		$front = (int) get_option( 'page_on_front' );
@@ -75,7 +75,7 @@ add_filter(
 add_filter(
 	'use_block_editor_for_post_type',
 	function ( $use, $post_type ) {
-		return 'case' === $post_type ? false : $use;
+		return in_array( $post_type, array( 'case', 'expertise' ), true ) ? false : $use;
 	},
 	10,
 	2

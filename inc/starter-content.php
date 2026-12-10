@@ -389,6 +389,10 @@ function tc10_import_starter_content() {
 		++$created;
 	}
 
+	$pages    = tc10_import_starter_pages( $home );
+	$created += $pages['created'];
+	$filled  += $pages['filled'];
+
 	foreach ( tc10_starter_options() as $name => $value ) {
 		if ( tc10_starter_set( $name, $value, 'option' ) ) {
 			++$filled;
@@ -396,6 +400,128 @@ function tc10_import_starter_content() {
 	}
 
 	flush_rewrite_rules();
+
+	return array(
+		'created' => $created,
+		'filled'  => $filled,
+	);
+}
+
+/**
+ * Creates or completes the expertise pages and the Our team page, and links the
+ * capabilities of the homepage to the expertise pages.
+ *
+ * @param int $home Homepage ID.
+ * @return array{created: int, filled: int}
+ */
+function tc10_import_starter_pages( $home ) {
+	$created = 0;
+	$filled  = 0;
+	$ids     = array();
+
+	foreach ( tc10_starter_expertise() as $page ) {
+		$found = get_posts(
+			array(
+				'post_type'   => 'expertise',
+				'name'        => $page['slug'],
+				'post_status' => 'any',
+				'numberposts' => 1,
+				'fields'      => 'ids',
+			)
+		);
+		$id    = $found ? (int) $found[0] : 0;
+		if ( ! $id ) {
+			$id = (int) wp_insert_post(
+				array(
+					'post_type'   => 'expertise',
+					'post_title'  => $page['title'],
+					'post_name'   => $page['slug'],
+					'post_status' => 'publish',
+					'menu_order'  => $page['order'],
+				)
+			);
+			++$created;
+		}
+		if ( $id ) {
+			$ids[ $page['slug'] ] = $id;
+		}
+	}
+
+	// Fields after every page exists, so the links between them resolve.
+	foreach ( tc10_starter_expertise() as $page ) {
+		$id = $ids[ $page['slug'] ] ?? 0;
+		if ( ! $id ) {
+			continue;
+		}
+		$fields = $page['fields'];
+		if ( $page['case'] ) {
+			$case = get_page_by_path( $page['case'], OBJECT, 'case' );
+			if ( $case ) {
+				$fields['expertise_featured_case'] = $case->ID;
+			}
+		}
+		$fields['expertise_related'] = array_values( array_filter( array_map( fn( $slug ) => $ids[ $slug ] ?? 0, $page['related'] ) ) );
+		foreach ( $fields as $name => $value ) {
+			if ( $value && tc10_starter_set( $name, $value, $id ) ) {
+				++$filled;
+			}
+		}
+	}
+
+	// Our team.
+	$team  = tc10_starter_team();
+	$found = get_posts(
+		array(
+			'post_type'   => 'page',
+			'post_status' => 'any',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+			'meta_key'    => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'meta_value'  => 'template-our-team.php', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		)
+	);
+	$id    = $found ? (int) $found[0] : 0;
+	if ( ! $id ) {
+		$id = (int) wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_title'  => $team['title'],
+				'post_name'   => 'our-team',
+				'post_status' => 'publish',
+				'meta_input'  => array( '_wp_page_template' => 'template-our-team.php' ),
+			)
+		);
+		++$created;
+	}
+	if ( $id ) {
+		foreach ( $team['fields'] as $name => $value ) {
+			if ( $value && tc10_starter_set( $name, $value, $id ) ) {
+				++$filled;
+			}
+		}
+	}
+
+	// Capability tiles without a link point to the expertise page of the same name.
+	$rows = $home ? get_field( 'capabilities', $home, false ) : null;
+	if ( is_array( $rows ) && $rows ) {
+		$by_title = array();
+		foreach ( $ids as $page_id ) {
+			$by_title[ strtolower( (string) get_post_field( 'post_title', $page_id ) ) ] = $page_id;
+		}
+		$changed = false;
+		$caps    = get_field( 'capabilities', $home );
+		foreach ( (array) $caps as $i => $cap ) {
+			$key = strtolower( trim( (string) ( $cap['label'] ?? '' ) ) );
+			if ( empty( $cap['url'] ) && isset( $by_title[ $key ] ) ) {
+				$caps[ $i ]['url'] = get_permalink( $by_title[ $key ] );
+				$changed           = true;
+				++$filled;
+			}
+		}
+		if ( $changed ) {
+			update_field( 'capabilities', $caps, $home );
+		}
+	}
 
 	return array(
 		'created' => $created,
@@ -448,7 +574,7 @@ function tc10_starter_screen() {
 		);
 	}
 
-	echo '<p>' . esc_html__( 'Creates the homepage, the ten cases from the wireframe and the site settings, with the texts from the Figma file and the portfolio. Fields that already have content are never changed, so it is safe to run again.', 'tc10' ) . '</p>';
+	echo '<p>' . esc_html__( 'Creates the homepage, the ten cases from the wireframe, the eight expertise pages, the Our team page and the site settings, with the texts from the Figma file and the portfolio. Fields that already have content are never changed, so it is safe to run again.', 'tc10' ) . '</p>';
 	echo '<form method="post">';
 	wp_nonce_field( 'tc10_import' );
 	submit_button( __( 'Import starter content', 'tc10' ), 'primary', 'tc10_import' );

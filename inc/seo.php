@@ -72,6 +72,12 @@ function tc10_seo_description() {
 				}
 			}
 		}
+	} elseif ( is_singular( 'expertise' ) ) {
+		$text = tc10_field( 'seo_description' );
+		$text = $text ? $text : tc10_field( 'expertise_summary' );
+	} elseif ( is_page_template( 'template-our-team.php' ) ) {
+		$text = tc10_field( 'seo_description' );
+		$text = $text ? $text : tc10_field( 'team_summary' );
 	} elseif ( is_post_type_archive( 'case' ) ) {
 		$text = tc10_option( 'cases_lead' );
 	} elseif ( is_singular() ) {
@@ -93,8 +99,11 @@ function tc10_seo_description() {
  */
 function tc10_seo_image() {
 	$id = 0;
-	if ( is_front_page() || is_singular( 'case' ) ) {
+	if ( is_front_page() || is_singular( array( 'case', 'expertise' ) ) || is_page_template( 'template-our-team.php' ) ) {
 		$id = (int) tc10_field( 'seo_image' );
+	}
+	if ( ! $id && is_singular( 'expertise' ) ) {
+		$id = (int) tc10_field( 'expertise_hero_image' );
 	}
 	if ( ! $id && is_singular() && has_post_thumbnail() ) {
 		$id = (int) get_post_thumbnail_id();
@@ -186,6 +195,7 @@ add_action(
 					$same_as[] = $row['url'];
 				}
 			}
+			$same_as = array_values( array_unique( array_merge( $same_as, wp_list_pluck( tc10_social_profiles(), 'url' ) ) ) );
 			$knows = array_values( array_filter( wp_list_pluck( tc10_capabilities(), 'label' ) ) );
 
 			$parents = array();

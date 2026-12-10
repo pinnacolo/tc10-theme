@@ -310,3 +310,105 @@ function tc10_case_agency( $post_id ) {
 	$value = (string) tc10_field( 'case_agency', $post_id );
 	return $names[ $value ] ?? '';
 }
+
+/**
+ * Address of the Our team page (the page that uses the "Our team" template).
+ *
+ * @return string Empty when there is no such page.
+ */
+function tc10_team_url() {
+	static $url = null;
+	if ( null === $url ) {
+		$pages = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'     => 'template-our-team.php', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			)
+		);
+		$id  = $pages ? (int) $pages[0] : 0;
+		if ( $id && function_exists( 'pll_get_post' ) && pll_get_post( $id ) ) {
+			$id = (int) pll_get_post( $id );
+		}
+		$url = $id ? (string) get_permalink( $id ) : '';
+	}
+	return $url;
+}
+
+/**
+ * Social media profiles from c10to settings → Social media.
+ *
+ * @return array<int, array{network: string, url: string}>
+ */
+function tc10_social_profiles() {
+	$rows = function_exists( 'get_field' ) ? get_field( 'social_links', 'option' ) : array();
+	$out  = array();
+	foreach ( (array) $rows as $row ) {
+		if ( ! empty( $row['url'] ) && ! empty( $row['network'] ) ) {
+			$out[] = array(
+				'network' => (string) $row['network'],
+				'url'     => (string) $row['url'],
+			);
+		}
+	}
+	return $out;
+}
+
+/**
+ * Inline icon of a social network (24 × 24, drawn with the text colour).
+ *
+ * @param string $network instagram, linkedin, facebook, youtube, tiktok or x.
+ * @return string SVG markup.
+ */
+function tc10_social_icon( $network ) {
+	$cut   = 'fill="var(--c-bg)"';
+	$icons = array(
+		'instagram' => '<rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/>',
+		'linkedin'  => '<rect x="1" y="1" width="22" height="22" rx="2" fill="currentColor"/><circle cx="7.1" cy="7.1" r="1.75" ' . $cut . '/><rect x="5.6" y="9.7" width="3" height="8.6" ' . $cut . '/><path d="M10.7 9.7h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.4 1.5 3.4 4.1v4.7h-3v-4.2c0-1.2-.4-1.9-1.4-1.9-1.1 0-1.9.8-1.9 2.1v4h-3z" ' . $cut . '/>',
+		'facebook'  => '<circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M13.3 23v-8.4h2.6l.4-3.1h-3v-2c0-.9.3-1.5 1.6-1.5h1.6V5.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.7v3.1h2.6V23z" ' . $cut . '/>',
+		'youtube'   => '<rect x="1" y="4" width="22" height="16" rx="4.5" fill="currentColor"/><path d="M10 8.6v6.8l5.8-3.4z" ' . $cut . '/>',
+		'tiktok'    => '<path d="M14 2.5v12.3a3.8 3.8 0 1 1-3.8-3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 2.5c.4 2.9 2.4 4.8 5.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+		'x'         => '<path d="M3.5 3h4.8l12.2 18h-4.8z" fill="currentColor"/><path d="M19.6 3 13.4 10M4.4 21l6.2-7" stroke="currentColor" stroke-width="1.9"/>',
+	);
+	if ( ! isset( $icons[ $network ] ) ) {
+		return '';
+	}
+	return '<svg class="social__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' . $icons[ $network ] . '</svg>';
+}
+
+/**
+ * Social media icons of the footer. Nothing is printed while no profile is filled in.
+ */
+function tc10_social_links() {
+	$names    = array(
+		'instagram' => 'Instagram',
+		'linkedin'  => 'LinkedIn',
+		'facebook'  => 'Facebook',
+		'youtube'   => 'YouTube',
+		'tiktok'    => 'TikTok',
+		'x'         => 'X',
+	);
+	$profiles = array_filter(
+		tc10_social_profiles(),
+		function ( $p ) use ( $names ) {
+			return isset( $names[ $p['network'] ] );
+		}
+	);
+	if ( ! $profiles ) {
+		return;
+	}
+	echo '<ul class="social" aria-label="' . esc_attr__( 'Social media', 'tc10' ) . '">';
+	foreach ( $profiles as $p ) {
+		printf(
+			'<li><a class="social__link" href="%1$s" rel="noopener me" target="_blank">%2$s<span class="screen-reader-text">%3$s</span></a></li>',
+			esc_url( $p['url'] ),
+			tc10_social_icon( $p['network'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup above.
+			/* translators: 1: organization name, 2: social network, e.g. Instagram. */
+			esc_html( sprintf( __( '%1$s on %2$s (opens in a new tab)', 'tc10' ), tc10_org_name(), $names[ $p['network'] ] ) )
+		);
+	}
+	echo '</ul>';
+}

@@ -1,0 +1,485 @@
+{
+    "key": "group_tc10_expertise",
+    "title": "Expertise page",
+    "fields": [
+        {
+            "key": "field_tc10_tab_exp_opening",
+            "label": "Opening",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_exp_eyebrow",
+            "label": "Eyebrow",
+            "name": "expertise_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "placeholder": "Expertise"
+        },
+        {
+            "key": "field_tc10_exp_summary",
+            "label": "Summary",
+            "name": "expertise_summary",
+            "type": "textarea",
+            "instructions": "Shown next to “Get in touch”, and as the description in search results.",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_exp_card_text",
+            "label": "Short description",
+            "name": "expertise_card_text",
+            "type": "textarea",
+            "instructions": "One sentence, shown when another expertise page links to this one (“Connected expertise”).",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_exp_hero_image",
+            "label": "Main image — image",
+            "name": "exp_hero_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_exp_hero_video",
+            "label": "Main image — video file (optional)",
+            "name": "exp_hero_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_exp_hero_embed",
+            "label": "Main image — YouTube or Vimeo link (optional)",
+            "name": "exp_hero_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_hero_label",
+            "label": "Main image — placeholder label",
+            "name": "exp_hero_label",
+            "type": "text",
+            "instructions": "Shown in the grey block while no image or video is set.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_tab_exp_pov",
+            "label": "Point of view",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_exp_pov_title",
+            "label": "Title",
+            "name": "expertise_pov_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_pov_text",
+            "label": "Text",
+            "name": "expertise_pov_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_tab_exp_scope",
+            "label": "What we do",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_exp_scope_eyebrow",
+            "label": "Eyebrow",
+            "name": "expertise_scope_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "placeholder": "Capabilities"
+        },
+        {
+            "key": "field_tc10_exp_scope_title",
+            "label": "Title",
+            "name": "expertise_scope_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "placeholder": "What we do"
+        },
+        {
+            "key": "field_tc10_exp_scope_intro",
+            "label": "Line below the title",
+            "name": "expertise_scope_intro",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_services",
+            "label": "Services",
+            "name": "expertise_services",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add service",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_exp_services_title",
+                    "label": "Service",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tc10_exp_services_text",
+                    "label": "Description",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 2,
+                    "new_lines": ""
+                }
+            ]
+        },
+        {
+            "key": "field_tc10_tab_exp_featured",
+            "label": "Selected work",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_exp_featured_eyebrow",
+            "label": "Eyebrow",
+            "name": "expertise_featured_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "placeholder": "Selected work"
+        },
+        {
+            "key": "field_tc10_exp_featured_case",
+            "label": "Case",
+            "name": "expertise_featured_case",
+            "type": "post_object",
+            "instructions": "Links “View case →” to this case. Leave empty while the case is not chosen.",
+            "required": 0,
+            "post_type": [
+                "case"
+            ],
+            "taxonomy": "",
+            "allow_null": 1,
+            "multiple": 0,
+            "return_format": "id",
+            "ui": 1
+        },
+        {
+            "key": "field_tc10_exp_featured_title",
+            "label": "Title",
+            "name": "expertise_featured_title",
+            "type": "text",
+            "instructions": "Leave empty to use the name of the case.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_featured_text",
+            "label": "Text",
+            "name": "expertise_featured_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_exp_featured_image",
+            "label": "Large image — image",
+            "name": "exp_featured_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_exp_featured_video",
+            "label": "Large image — video file (optional)",
+            "name": "exp_featured_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_exp_featured_embed",
+            "label": "Large image — YouTube or Vimeo link (optional)",
+            "name": "exp_featured_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_featured_label",
+            "label": "Large image — placeholder label",
+            "name": "exp_featured_label",
+            "type": "text",
+            "instructions": "Shown in the grey block while no image or video is set.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_row_layout",
+            "label": "Images below",
+            "name": "expertise_row_layout",
+            "type": "select",
+            "instructions": "How the images under the large one are arranged.",
+            "required": 0,
+            "choices": {
+                "pair": "Two images side by side",
+                "wide": "Wide screen + narrow screen (desktop and mobile)",
+                "social": "Two vertical formats + text"
+            },
+            "default_value": "pair",
+            "allow_null": 0,
+            "return_format": "value",
+            "ui": 0,
+            "multiple": 0
+        },
+        {
+            "key": "field_tc10_exp_row_one_image",
+            "label": "First image — image",
+            "name": "exp_row_one_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_exp_row_one_video",
+            "label": "First image — video file (optional)",
+            "name": "exp_row_one_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_exp_row_one_embed",
+            "label": "First image — YouTube or Vimeo link (optional)",
+            "name": "exp_row_one_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_row_one_label",
+            "label": "First image — placeholder label",
+            "name": "exp_row_one_label",
+            "type": "text",
+            "instructions": "Shown in the grey block while no image or video is set.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_row_two_image",
+            "label": "Second image — image",
+            "name": "exp_row_two_image",
+            "type": "image",
+            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tc10_exp_row_two_video",
+            "label": "Second image — video file (optional)",
+            "name": "exp_row_two_video",
+            "type": "file",
+            "instructions": "MP4 or WebM. Plays muted, in a loop.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm"
+        },
+        {
+            "key": "field_tc10_exp_row_two_embed",
+            "label": "Second image — YouTube or Vimeo link (optional)",
+            "name": "exp_row_two_embed",
+            "type": "url",
+            "instructions": "If filled, the embedded player is shown instead of the image or file.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_row_two_label",
+            "label": "Second image — placeholder label",
+            "name": "exp_row_two_label",
+            "type": "text",
+            "instructions": "Shown in the grey block while no image or video is set.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_exp_row_title",
+            "label": "Text next to the vertical formats — title",
+            "name": "expertise_row_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_tc10_exp_row_layout",
+                        "operator": "==",
+                        "value": "social"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_tc10_exp_row_text",
+            "label": "Text next to the vertical formats",
+            "name": "expertise_row_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": "",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_tc10_exp_row_layout",
+                        "operator": "==",
+                        "value": "social"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_tc10_tab_exp_related",
+            "label": "Connected expertise",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_exp_related_title",
+            "label": "Title",
+            "name": "expertise_related_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "placeholder": "Connected expertise"
+        },
+        {
+            "key": "field_tc10_exp_related",
+            "label": "Expertise pages",
+            "name": "expertise_related",
+            "type": "relationship",
+            "instructions": "Pick two.",
+            "required": 0,
+            "post_type": [
+                "expertise"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "min": "",
+            "max": 2,
+            "elements": "",
+            "taxonomy": ""
+        },
+        {
+            "key": "field_tc10_tab_exp_seo",
+            "label": "Search & sharing",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_exp_seo_description",
+            "label": "Description for search results",
+            "name": "seo_description",
+            "type": "textarea",
+            "instructions": "About 150 characters. When empty, the summary is used.",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tc10_exp_seo_image",
+            "label": "Image when shared",
+            "name": "seo_image",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "expertise"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797000000
+}

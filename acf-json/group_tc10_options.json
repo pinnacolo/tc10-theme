@@ -127,6 +127,58 @@
             "required": 0
         },
         {
+            "key": "field_tc10_tab_opt_social",
+            "label": "Social media",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_tc10_social_links",
+            "label": "Social media icons in the footer",
+            "name": "social_links",
+            "type": "repeater",
+            "instructions": "Each profile becomes an icon next to the logo in the footer, in this order. These links are also added to the official profiles read by search engines and AI.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add profile",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_tc10_social_links_network",
+                    "label": "Network",
+                    "name": "network",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "choices": {
+                        "instagram": "Instagram",
+                        "linkedin": "LinkedIn",
+                        "facebook": "Facebook",
+                        "youtube": "YouTube",
+                        "tiktok": "TikTok",
+                        "x": "X"
+                    },
+                    "default_value": "instagram",
+                    "allow_null": 0,
+                    "return_format": "value",
+                    "ui": 0,
+                    "multiple": 0
+                },
+                {
+                    "key": "field_tc10_social_links_url",
+                    "label": "Profile URL",
+                    "name": "url",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0
+                }
+            ]
+        },
+        {
             "key": "field_tc10_tab_opt_seo",
             "label": "Search & AI",
             "name": "",
@@ -274,5 +326,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796830800
+    "modified": 1797000000
 }
