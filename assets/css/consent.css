@@ -65,68 +65,243 @@
 	box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
 }
 
-#cc-main .cm--box {
-	max-width: 26rem;
-}
-
-/* The box gets focus when it opens: no outline on the box itself. */
+/* The boxes get focus when they open: no outline on the box itself. */
 #cc-main .cm:focus,
 #cc-main .pm:focus {
 	outline: none;
 }
 
-/* Banner: "Accept all" and "Reject all" side by side, same weight; "Customize" as a text link. */
-#cc-main .cm__btns {
-	gap: 14px;
-}
-
-#cc-main .cm .cm__btn-group:first-child {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 8px;
-}
-
-#cc-main .cm .cm__btn-group:first-child .cm__btn {
-	margin: 0;
-}
-
-#cc-main .cm .cm__btn[data-role="show"] {
-	min-height: 0;
+/* Banner: a full-width card at the bottom, page dimmed behind it.
+   Logo | text | Cookie settings · Reject all · Accept all | close (= reject all).
+   Selectors are long to win over the library's own layout rules. */
+#cc-main .cm.cm--box.cm--wide {
+	left: var(--cc-modal-margin);
+	right: var(--cc-modal-margin);
+	bottom: var(--cc-modal-margin);
 	width: auto;
+	max-width: none;
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 20px 32px;
+	padding: 28px 32px 28px 40px;
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__texts {
+	order: 1;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 0 40px;
+	padding: 0;
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__title,
+#cc-main .cm.cm--box.cm--wide .cm__desc {
 	margin: 0;
 	padding: 0;
-	border: 0;
-	background: none;
+}
+
+#cc-main .cc-logo {
+	display: block;
+	width: auto;
+	height: 26px;
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__desc {
+	max-width: 46em;
+	max-height: none;
 	color: var(--c-ink);
-	text-decoration: underline;
-	text-decoration-color: var(--c-orange);
-	text-underline-offset: 3px;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.5;
 }
 
-#cc-main .cm .cm__btn[data-role="show"]:hover {
-	color: var(--c-orange-text);
+#cc-main .cm.cm--box.cm--wide .cm__btns {
+	order: 2;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+	gap: 12px;
+	padding: 0;
+	border: 0;
 }
 
-/* Banner title as the site's eyebrow: light, uppercase. */
-#cc-main .cm__title {
-	font-size: 14px;
-	font-weight: 300;
-	line-height: 1.2;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
+#cc-main .cm.cm--box.cm--wide .cm__btn-group {
+	display: flex;
+	flex-direction: row-reverse;
+	gap: 12px;
+	margin: 0;
 }
 
-#cc-main .cm__desc,
+#cc-main .cm.cm--box.cm--wide .cm__btn-group:last-child {
+	order: -1;
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__btn {
+	min-width: 160px;
+	min-height: 52px;
+	margin: 0;
+	padding: 14px 24px;
+	font-size: 15px;
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__btn--close {
+	position: static;
+	order: 3;
+	display: grid;
+	place-items: center;
+	width: 52px;
+	min-width: 0;
+	height: 52px;
+	min-height: 0;
+	padding: 0;
+	border: 1px solid var(--c-ink);
+	background: transparent;
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__btn--close svg {
+	stroke: var(--c-ink);
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__btn--close:hover {
+	background: var(--c-ink);
+}
+
+#cc-main .cm.cm--box.cm--wide .cm__btn--close:hover svg {
+	stroke: var(--c-on-dark);
+}
+
+@media (max-width: 1179px) {
+	#cc-main .cm.cm--box.cm--wide .cm__body {
+		grid-template-columns: minmax(0, 1fr) auto;
+		padding: 24px;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__texts {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__btns {
+		grid-column: 1 / -1;
+		order: 3;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__btn--close {
+		order: 2;
+		align-self: start;
+	}
+}
+
+/* Phones: the library forces its own layout here with !important. */
+@media (max-width: 640px) {
+	#cc-main .cm.cm--box.cm--wide .cm__body {
+		gap: 16px 12px;
+		padding: 20px !important;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__title,
+	#cc-main .cm.cm--box.cm--wide .cm__desc,
+	#cc-main .cm.cm--box.cm--wide .cm__btns {
+		padding: 0 !important;
+	}
+
+	#cc-main .cc-logo {
+		height: 22px;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__desc {
+		font-size: 14px;
+	}
+
+	/* Reject all | Accept all side by side, Cookie settings below. */
+	#cc-main .cm.cm--box.cm--wide .cm__btns {
+		display: grid;
+		justify-content: stretch;
+		gap: 8px;
+		border: 0 !important;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__btn-group:first-child {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__btn-group:last-child {
+		order: 2;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__btn-group,
+	#cc-main .cm.cm--box.cm--wide .cm__btn {
+		margin: 0 !important;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__btn[data-role="necessary"] {
+		order: -1;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__btn {
+		width: 100%;
+		min-width: 0;
+		min-height: 48px;
+		padding: 12px 16px;
+		font-size: 14px;
+	}
+
+	#cc-main .cm.cm--box.cm--wide .cm__btn--close {
+		width: 44px;
+		height: 44px;
+	}
+}
+
+/* Settings window: logo in the header, sections like the site's lists. */
+#cc-main .pm__header {
+	padding: 24px 32px;
+}
+
+#cc-main .pm__title .cc-logo {
+	height: 22px;
+}
+
+#cc-main .pm__body {
+	padding: 28px 32px;
+}
+
+#cc-main .pm__footer {
+	padding: 20px 32px;
+}
+
 #cc-main .pm__section-desc {
 	font-size: 14px;
 	line-height: 1.5;
 	color: var(--c-muted);
 }
 
-#cc-main .pm__title {
+#cc-main .pm__section:first-child .pm__section-title {
 	font-size: 22px;
 	font-weight: 700;
 	letter-spacing: -0.01em;
+}
+
+#cc-main .pm__close-btn {
+	border: 1px solid var(--c-ink);
+}
+
+/* Strictly necessary: text in place of the locked switch. */
+#cc-main .section__toggle-wrapper:has(.cc-always) .toggle__icon {
+	display: none;
+}
+
+#cc-main .cc-always {
+	color: var(--c-orange-text);
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
 }
 
 #cc-main .pm__section-title {
@@ -256,4 +431,29 @@
 
 .media--embed.is-loaded .embed-consent {
 	display: none;
+}
+
+/* Settings window: plain sections (intro, list title, more information) without boxes. */
+#cc-main .pm__section:not(.pm__section--toggle) {
+	padding-right: 0;
+	padding-left: 0;
+	border: 0;
+}
+
+#cc-main .pm__section:nth-child(2):not(.pm__section--toggle) {
+	padding-bottom: 0;
+}
+
+#cc-main .pm__section:nth-child(2):not(.pm__section--toggle) .pm__section-title {
+	font-size: 14px;
+	font-weight: 300;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+#cc-main .section__toggle-wrapper:has(.cc-always) .cc-always {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	transform: translateY(-50%);
 }

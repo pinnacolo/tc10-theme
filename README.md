@@ -46,7 +46,7 @@ Vídeos: cada espaço de mídia aceita imagem, arquivo de vídeo (MP4/WebM, toca
 
 O aviso de cookies é do próprio tema, com a biblioteca open source **CookieConsent v3** (MIT, em `assets/vendor/cookieconsent/`, não editar). O visual do c10to fica em `assets/css/consent.css` e a configuração e os textos em `inc/consent.php`.
 
-- Na primeira visita aparece o aviso, com **Accept all** e **Reject all** do mesmo peso e **Customize**. A escolha fica guardada por 6 meses no cookie `cc_cookie`.
+- Na primeira visita aparece uma faixa na parte de baixo, com a página escurecida atrás: logo, texto, **Cookie settings**, **Reject all**, **Accept all** e um **X** (que equivale a Reject all). Em **Cookie settings** abre a janela de preferências, com "Always active" nos necessários e **Confirm my choices**. A escolha fica guardada por 6 meses no cookie `cc_cookie`.
 - **Vídeos do YouTube/Vimeo** só carregam depois do consentimento (categoria "Embedded videos"). Antes disso, o espaço mostra um aviso com **Play video**.
 - O link **Cookie settings** no rodapé reabre as preferências a qualquer momento.
 - O aviso traz o link da **Política de privacidade** (Configurações → Privacidade). Ela precisa descrever esses cookies.

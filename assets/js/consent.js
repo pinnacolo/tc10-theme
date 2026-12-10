@@ -37,12 +37,28 @@
 		revision: cfg.revision,
 		cookie: { name: 'cc_cookie', expiresAfterDays: 182, sameSite: 'Lax' },
 		guiOptions: {
-			consentModal: { layout: 'box', position: 'bottom left', equalWeightButtons: true, flipButtons: false },
+			consentModal: { layout: 'box wide', position: 'bottom center', equalWeightButtons: true, flipButtons: false },
 			preferencesModal: { layout: 'box', equalWeightButtons: true, flipButtons: false }
 		},
+		disablePageInteraction: true,
 		categories: cfg.categories,
 		language: { default: 'site', translations: { site: cfg.texts } },
 		onConsent: sync,
+		// Strictly necessary: "Always active" in place of the locked switch.
+		onModalReady: function (event) {
+			if (event.modalName !== 'preferencesModal') {
+				return;
+			}
+			event.modal.querySelectorAll('.section__toggle:disabled').forEach(function (input) {
+				var wrapper = input.closest('.section__toggle-wrapper');
+				if (wrapper && !wrapper.querySelector('.cc-always')) {
+					var label = document.createElement('span');
+					label.className = 'cc-always';
+					label.textContent = cfg.alwaysActive;
+					wrapper.appendChild(label);
+				}
+			});
+		},
 		onChange: function () {
 			// Players already running cannot be stopped from setting cookies: reload without them.
 			if (loaded && !CC.acceptedCategory('media')) {

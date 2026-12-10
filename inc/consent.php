@@ -78,7 +78,11 @@ function tc10_consent_config() {
 
 	$sections = array(
 		array(
-			'description' => esc_html__( 'Choose which cookies this site may use. Strictly necessary ones are always on, because the site needs them to work. You can change your choice at any time from the "Cookie settings" link at the bottom of every page.', 'tc10' ),
+			'title'       => esc_html__( 'Cookie settings', 'tc10' ),
+			'description' => esc_html__( 'When you visit a website, it may store or read information on your device, mostly as cookies. Here you choose which ones this site may use. Strictly necessary cookies are always on, because the site needs them to work. You can change your choice at any time from the "Cookie settings" link at the bottom of every page.', 'tc10' ),
+		),
+		array(
+			'title' => esc_html__( 'Manage consent preferences', 'tc10' ),
 		),
 		array(
 			'title'           => esc_html__( 'Strictly necessary', 'tc10' ),
@@ -120,6 +124,8 @@ function tc10_consent_config() {
 		$sections[] = $section;
 	}
 
+	$logo = sprintf( '<img class="cc-logo" src="%s" alt="c10to" width="113" height="20">', esc_url( TC10_URI . '/assets/img/logo-full.svg' ) );
+
 	if ( $privacy ) {
 		$sections[] = array(
 			'title'       => esc_html__( 'More information', 'tc10' ),
@@ -132,21 +138,23 @@ function tc10_consent_config() {
 	}
 
 	return array(
-		'revision'   => TC10_CONSENT_REVISION,
+		'revision'     => TC10_CONSENT_REVISION,
+		'alwaysActive' => __( 'Always active', 'tc10' ),
 		'categories' => $categories,
 		'texts'      => array(
 			'consentModal'     => array(
-				'title'              => esc_html__( 'Cookies', 'tc10' ),
-				'description'        => esc_html__( 'We use cookies that are strictly necessary for the site. With your permission, we also load embedded videos from YouTube and Vimeo, which set their own cookies.', 'tc10' ) . $policy,
+				'title'              => $logo,
+				'description'        => esc_html__( 'We use cookies that are strictly necessary for the site. By clicking "Accept all", you also allow embedded videos from YouTube and Vimeo, which set their own cookies.', 'tc10' ) . $policy,
+				'closeIconLabel'     => esc_html__( 'Reject all and close', 'tc10' ),
 				'acceptAllBtn'       => esc_html__( 'Accept all', 'tc10' ),
 				'acceptNecessaryBtn' => esc_html__( 'Reject all', 'tc10' ),
-				'showPreferencesBtn' => esc_html__( 'Customize', 'tc10' ),
+				'showPreferencesBtn' => esc_html__( 'Cookie settings', 'tc10' ),
 			),
 			'preferencesModal' => array(
-				'title'              => esc_html__( 'Cookie settings', 'tc10' ),
+				'title'              => $logo,
 				'acceptAllBtn'       => esc_html__( 'Accept all', 'tc10' ),
 				'acceptNecessaryBtn' => esc_html__( 'Reject all', 'tc10' ),
-				'savePreferencesBtn' => esc_html__( 'Save my choice', 'tc10' ),
+				'savePreferencesBtn' => esc_html__( 'Confirm my choices', 'tc10' ),
 				'closeIconLabel'     => esc_html__( 'Close', 'tc10' ),
 				'serviceCounterLabel' => esc_html__( 'Service|Services', 'tc10' ),
 				'sections'           => $sections,
