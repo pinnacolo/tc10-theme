@@ -27,7 +27,7 @@ Tema próprio do site da c10to (Touch & Camisa 10 — Creative Business Collecti
 | Cases | **Cases** (aba Intro: cliente, serviço, vídeo/imagem principal; aba Story: seções de texto, pares de imagens, destaque e resultados; aba Next up) |
 | Imagem do card do case | **Imagem destacada** do case (se vazia, usa a imagem principal) |
 | Ordem dos cases | Campo **Ordem** do case (menor primeiro) |
-| Páginas de Expertise (`/expertise/branding/` etc.) | **Expertise** (abas Opening, Point of view, What we do, Selected work, Connected expertise). O case em destaque e as duas páginas relacionadas são escolhidos na própria página |
+| Páginas de Expertise (`/expertise/branding/` etc.) | **Expertise** (abas Opening, Point of view, What we do, Selected work, Connected expertise). O case em destaque e as duas páginas relacionadas são escolhidos na própria página. Título, texto e imagens do destaque vêm do case escolhido (resumo, mídia principal e o primeiro par de imagens); os campos da Expertise só são preenchidos quando aquela página deve mostrar outro ângulo do trabalho |
 | Página Our team | **Páginas → Our team** (modelo "Our team"): abertura, perfis (foto, nome, cargo, bio, LinkedIn) e "Working together" |
 | Ícones de redes sociais do rodapé | **c10to settings → Social media** (rede + link; sem link preenchido, os ícones não aparecem) |
 | Textos da página Cases, contato, newsletter, aviso legal | **c10to settings** |

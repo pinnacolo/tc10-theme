@@ -192,7 +192,7 @@
             "label": "Case",
             "name": "expertise_featured_case",
             "type": "post_object",
-            "instructions": "Links “View case →” to this case. Leave empty while the case is not chosen.",
+            "instructions": "Title, text and images follow this case. Fill the fields below only where this page should show a different angle of the work. Leave empty while the case is not chosen.",
             "required": 0,
             "post_type": [
                 "case"
@@ -216,7 +216,7 @@
             "label": "Text",
             "name": "expertise_featured_text",
             "type": "textarea",
-            "instructions": "",
+            "instructions": "Leave empty to use the case’s short summary.",
             "required": 0,
             "rows": 3,
             "new_lines": ""
@@ -226,7 +226,7 @@
             "label": "Large image — image",
             "name": "exp_featured_image",
             "type": "image",
-            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "instructions": "Leave the three fields of the large image empty to use the case’s main image or film (or its featured image).",
             "required": 0,
             "return_format": "id",
             "preview_size": "medium",
@@ -282,7 +282,7 @@
             "label": "First image — image",
             "name": "exp_row_one_image",
             "type": "image",
-            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "instructions": "With “Two images side by side”, leave empty to use the large image of the case’s first image pair.",
             "required": 0,
             "return_format": "id",
             "preview_size": "medium",
@@ -320,7 +320,7 @@
             "label": "Second image — image",
             "name": "exp_row_two_image",
             "type": "image",
-            "instructions": "Used as the image, or as the poster frame when a video is set.",
+            "instructions": "With “Two images side by side”, leave empty to use the small image of the case’s first image pair.",
             "required": 0,
             "return_format": "id",
             "preview_size": "medium",
@@ -481,5 +481,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797000000
+    "modified": 1797003000
 }

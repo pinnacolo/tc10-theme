@@ -412,3 +412,59 @@ function tc10_social_links() {
 	}
 	echo '</ul>';
 }
+
+/**
+ * Media set on a page through the {prefix}_image / _video / _embed fields.
+ *
+ * @param string   $prefix  Field prefix.
+ * @param int|null $post_id Post ID.
+ * @return array{image: mixed, video: mixed, embed: mixed}|null Null when none is set.
+ */
+function tc10_media_values( $prefix, $post_id = null ) {
+	$values = array(
+		'image' => tc10_field( $prefix . '_image', $post_id ),
+		'video' => tc10_field( $prefix . '_video', $post_id ),
+		'embed' => tc10_field( $prefix . '_embed', $post_id ),
+	);
+	return array_filter( $values ) ? $values : null;
+}
+
+/**
+ * What an expertise page borrows from its featured case when its own fields are empty:
+ * the short summary, the main media (or the featured image) and the two images of the
+ * first image pair of the story.
+ *
+ * @param int $case_id Case ID.
+ * @return array{text: string, main: array|null, one: array|null, two: array|null, label: string, one_label: string, two_label: string}
+ */
+function tc10_case_showcase( $case_id ) {
+	$out = array(
+		'text'      => (string) tc10_field( 'case_summary', $case_id ),
+		'main'      => tc10_media_values( 'case_hero', $case_id ),
+		'one'       => null,
+		'two'       => null,
+		'label'     => '',
+		'one_label' => '',
+		'two_label' => '',
+	);
+	if ( ! $out['main'] && get_post_thumbnail_id( $case_id ) ) {
+		$out['main'] = array( 'image' => get_post_thumbnail_id( $case_id ) );
+	}
+	$client = (string) tc10_field( 'case_client', $case_id );
+	/* translators: %s: client or case name. */
+	$out['label'] = sprintf( __( '%s / key visual or film still', 'tc10' ), $client ? $client : get_the_title( $case_id ) );
+
+	foreach ( (array) tc10_field( 'case_sections', $case_id ) as $section ) {
+		if ( 'media_pair' !== ( $section['acf_fc_layout'] ?? '' ) ) {
+			continue;
+		}
+		$one              = array_filter( array( 'image' => $section['large_image'] ?? 0, 'video' => $section['large_video'] ?? '' ) );
+		$two              = array_filter( array( 'image' => $section['small_image'] ?? 0, 'video' => $section['small_video'] ?? '' ) );
+		$out['one']       = $one ? $one : null;
+		$out['two']       = $two ? $two : null;
+		$out['one_label'] = (string) ( $section['large_label'] ?? '' );
+		$out['two_label'] = (string) ( $section['small_label'] ?? '' );
+		break;
+	}
+	return $out;
+}

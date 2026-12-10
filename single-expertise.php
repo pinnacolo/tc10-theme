@@ -21,6 +21,12 @@ while ( have_posts() ) :
 	if ( ! $tc10_f_title && $tc10_case ) {
 		$tc10_f_title = get_the_title( $tc10_case );
 	}
+	// Empty fields of this page follow the featured case (see tc10_case_showcase()).
+	$tc10_show   = $tc10_case ? tc10_case_showcase( $tc10_case ) : null;
+	$tc10_f_text = (string) tc10_field( 'expertise_featured_text' );
+	if ( ! $tc10_f_text && $tc10_show ) {
+		$tc10_f_text = $tc10_show['text'];
+	}
 	$tc10_layout  = (string) tc10_field( 'expertise_row_layout' );
 	$tc10_layout  = in_array( $tc10_layout, array( 'pair', 'wide', 'social' ), true ) ? $tc10_layout : 'pair';
 	$tc10_related = array_values( array_filter( array_map( 'intval', (array) tc10_field( 'expertise_related' ) ) ) );
@@ -99,13 +105,13 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $tc10_f_title || tc10_field( 'expertise_featured_text' ) ) : ?>
+	<?php if ( $tc10_f_title || $tc10_f_text ) : ?>
 		<section class="featured-work" aria-labelledby="featured-title">
 			<div class="container narrow featured-work__text">
 				<p class="eyebrow eyebrow--muted"><?php echo esc_html( tc10_field( 'expertise_featured_eyebrow' ) ?? __( 'Selected work', 'tc10' ) ); ?></p>
 				<h2 class="h2 h2--page" id="featured-title"><?php echo esc_html( $tc10_f_title ); ?></h2>
-				<?php if ( tc10_field( 'expertise_featured_text' ) ) : ?>
-					<p class="body-l"><?php echo esc_html( tc10_field( 'expertise_featured_text' ) ); ?></p>
+				<?php if ( $tc10_f_text ) : ?>
+					<p class="body-l"><?php echo esc_html( $tc10_f_text ); ?></p>
 				<?php endif; ?>
 				<?php if ( $tc10_case ) : ?>
 					<a class="text-link" href="<?php echo esc_url( get_permalink( $tc10_case ) ); ?>"><?php esc_html_e( 'View case', 'tc10' ); ?> <span class="arrow" aria-hidden="true">→</span><span class="screen-reader-text">: <?php echo esc_html( get_the_title( $tc10_case ) ); ?></span></a>
@@ -113,14 +119,15 @@ while ( have_posts() ) :
 			</div>
 			<div class="container featured-work__media">
 				<?php
-				tc10_media_field(
-					'expertise_featured',
-					null,
-					array(
-						'label' => (string) tc10_field( 'expertise_featured_label' ),
-						'size'  => 'tc10-video',
-						'class' => 'ratio-wide',
-						'title' => $tc10_f_title,
+				tc10_media(
+					array_merge(
+						array(
+							'label' => (string) ( tc10_field( 'expertise_featured_label' ) ?? ( $tc10_show['label'] ?? '' ) ),
+							'size'  => 'tc10-video',
+							'class' => 'ratio-wide',
+							'title' => $tc10_f_title,
+						),
+						(array) ( tc10_media_values( 'expertise_featured' ) ?? ( $tc10_show['main'] ?? array() ) )
 					)
 				);
 				?>
@@ -141,15 +148,19 @@ while ( have_posts() ) :
 							array( 'expertise_row_two', 'ratio-vertical', 'tc10-portrait', '(min-width: 1248px) 384px, (min-width: 768px) 33vw, calc(50vw - 30px)' ),
 						),
 					);
-					foreach ( $tc10_slots[ $tc10_layout ] as $tc10_slot ) {
-						tc10_media_field(
-							$tc10_slot[0],
-							null,
-							array(
-								'label' => (string) tc10_field( $tc10_slot[0] . '_label' ),
-								'class' => $tc10_slot[1],
-								'size'  => $tc10_slot[2],
-								'sizes' => $tc10_slot[3],
+					foreach ( $tc10_slots[ $tc10_layout ] as $tc10_i => $tc10_slot ) {
+						// Only the side-by-side pair matches the case's image pair.
+						$tc10_key  = 0 === $tc10_i ? 'one' : 'two';
+						$tc10_from = 'pair' === $tc10_layout && $tc10_show ? $tc10_show : null;
+						tc10_media(
+							array_merge(
+								array(
+									'label' => (string) ( tc10_field( $tc10_slot[0] . '_label' ) ?? ( $tc10_from[ $tc10_key . '_label' ] ?? '' ) ),
+									'class' => $tc10_slot[1],
+									'size'  => $tc10_slot[2],
+									'sizes' => $tc10_slot[3],
+								),
+								(array) ( tc10_media_values( $tc10_slot[0] ) ?? ( $tc10_from[ $tc10_key ] ?? array() ) )
 							)
 						);
 					}
