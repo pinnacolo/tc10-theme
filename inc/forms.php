@@ -41,33 +41,60 @@ function tc10_form_redirect( $status, $anchor ) {
 }
 
 /**
- * Basic abuse protection: honeypot field and at most 5 submissions per hour per visitor.
+ * The visitor's address, used only as a key for the submission limit. Behind the
+ * Hostinger CDN the visitor's address comes in X-Forwarded-For.
  *
- * @return bool True when the submission looks legitimate.
+ * @return string
  */
-function tc10_form_is_allowed() {
-	if ( ! empty( $_POST['website'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked by the caller.
-		return false;
+function tc10_form_visitor_ip() {
+	$ip = isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) : '';
+	$ip = trim( explode( ',', $ip )[0] );
+	if ( ! $ip && isset( $_SERVER['REMOTE_ADDR'] ) ) {
+		$ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
 	}
-	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-	$key = 'tc10_form_' . md5( $ip );
+	return $ip;
+}
+
+/**
+ * Checks a submission before it is handled. Cache-safe on purpose: no nonce, because the
+ * pages are cached and a stored nonce expires, which made every send fail.
+ *
+ * - Requests coming from another site are refused (Origin / Referer check).
+ * - Honeypot field must be empty.
+ * - At most 10 submissions per hour per visitor; logged-in editors are not limited.
+ *
+ * @return string '' when allowed, otherwise the status key (error|limit).
+ */
+function tc10_form_check() {
+	$home   = wp_parse_url( home_url(), PHP_URL_HOST );
+	$origin = isset( $_SERVER['HTTP_ORIGIN'] ) ? wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['HTTP_ORIGIN'] ) ), PHP_URL_HOST ) : '';
+	$ref    = wp_get_raw_referer() ? wp_parse_url( wp_get_raw_referer(), PHP_URL_HOST ) : '';
+	$from   = $origin ? $origin : $ref;
+	if ( $from && preg_replace( '/^www\./', '', strtolower( $from ) ) !== preg_replace( '/^www\./', '', strtolower( (string) $home ) ) ) {
+		return 'error';
+	}
+	if ( ! empty( $_POST['website'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public form, see above.
+		return 'error';
+	}
+	if ( current_user_can( 'edit_posts' ) ) {
+		return '';
+	}
+	$key = 'tc10_form_' . md5( tc10_form_visitor_ip() );
 	$n   = (int) get_transient( $key );
-	if ( $n >= 5 ) {
-		return false;
+	if ( $n >= 10 ) {
+		return 'limit';
 	}
 	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
-	return true;
+	return '';
 }
 
 /**
  * Contact form.
  */
 function tc10_handle_contact() {
-	if ( ! isset( $_POST['tc10_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['tc10_nonce'] ) ), 'tc10_contact' ) ) {
-		tc10_form_redirect( 'contact-error', 'contact' );
-	}
-	if ( ! tc10_form_is_allowed() ) {
-		tc10_form_redirect( 'contact-error', 'contact' );
+	$check = tc10_form_check();
+	if ( $check ) {
+		tc10_form_redirect( 'contact-' . $check, 'contact' );
 	}
 
 	$first   = sanitize_text_field( wp_unslash( $_POST['first_name'] ?? '' ) );
@@ -107,11 +134,9 @@ function tc10_handle_contact() {
  * Newsletter sign-up: emails the request to the team. Connect a mailing service later if needed.
  */
 function tc10_handle_newsletter() {
-	if ( ! isset( $_POST['tc10_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['tc10_nonce'] ) ), 'tc10_newsletter' ) ) {
-		tc10_form_redirect( 'newsletter-error', 'newsletter' );
-	}
-	if ( ! tc10_form_is_allowed() ) {
-		tc10_form_redirect( 'newsletter-error', 'newsletter' );
+	$check = tc10_form_check();
+	if ( $check ) {
+		tc10_form_redirect( 'newsletter-' . $check, 'newsletter' );
 	}
 	$email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
 	if ( ! is_email( $email ) || empty( $_POST['consent'] ) ) {
@@ -142,6 +167,11 @@ function tc10_form_status( $form ) {
 			return array(
 				'type' => 'success',
 				'text' => tc10_option( $form . '_success' ),
+			);
+		case 'limit':
+			return array(
+				'type' => 'error',
+				'text' => __( 'Too many messages in a short time. Please try again in an hour.', 'tc10' ),
 			);
 		case 'invalid':
 			return array(

@@ -73,7 +73,6 @@ if ( ! isset( $args['contact'] ) || false !== $args['contact'] ) {
 					<?php endif; ?>
 					<form class="form form--light" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 						<input type="hidden" name="action" value="tc10_newsletter">
-						<?php wp_nonce_field( 'tc10_newsletter', 'tc10_nonce' ); ?>
 						<div class="form__honeypot" aria-hidden="true">
 							<label for="newsletter-website">Website</label>
 							<input type="text" id="newsletter-website" name="website" tabindex="-1" autocomplete="off">

@@ -21,7 +21,6 @@ $tc10_privacy = get_privacy_policy_url();
 
 		<form class="form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 			<input type="hidden" name="action" value="tc10_contact">
-			<?php wp_nonce_field( 'tc10_contact', 'tc10_nonce' ); ?>
 			<div class="form__honeypot" aria-hidden="true">
 				<label for="contact-website">Website</label>
 				<input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
