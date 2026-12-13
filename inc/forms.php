@@ -56,7 +56,72 @@ function tc10_form_is_allowed() {
 		return false;
 	}
 	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
-	return true;
+	return tc10_turnstile_passed( $ip );
+}
+
+/**
+ * Cloudflare Turnstile keys from c10to settings. Both are needed to turn it on.
+ *
+ * @return array{site: string, secret: string}|null
+ */
+function tc10_turnstile_keys() {
+	if ( ! function_exists( 'get_field' ) ) {
+		return null;
+	}
+	$site   = trim( (string) get_field( 'turnstile_site_key', 'option' ) );
+	$secret = trim( (string) get_field( 'turnstile_secret_key', 'option' ) );
+	return $site && $secret ? array(
+		'site'   => $site,
+		'secret' => $secret,
+	) : null;
+}
+
+/**
+ * Asks Cloudflare whether the submission came from a person.
+ *
+ * If Cloudflare cannot be reached the message is accepted, so no real contact is
+ * lost; the honeypot and the hourly limit still apply.
+ *
+ * @param string $ip Visitor address.
+ * @return bool
+ */
+function tc10_turnstile_passed( $ip ) {
+	$keys = tc10_turnstile_keys();
+	if ( ! $keys ) {
+		return true;
+	}
+	$token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked by the caller.
+	if ( ! $token ) {
+		return false;
+	}
+	$response = wp_remote_post(
+		'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+		array(
+			'timeout' => 10,
+			'body'    => array(
+				'secret'   => $keys['secret'],
+				'response' => $token,
+				'remoteip' => $ip,
+			),
+		)
+	);
+	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+		return true;
+	}
+	$result = json_decode( wp_remote_retrieve_body( $response ), true );
+	return ! empty( $result['success'] );
+}
+
+/**
+ * Prints the Turnstile widget inside a form and loads its script once.
+ */
+function tc10_turnstile_widget() {
+	$keys = tc10_turnstile_keys();
+	if ( ! $keys ) {
+		return;
+	}
+	wp_enqueue_script( 'tc10-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, array( 'strategy' => 'defer', 'in_footer' => true ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Cloudflare does not allow a query string.
+	printf( '<div class="cf-turnstile" data-sitekey="%s" data-theme="light" data-size="flexible"></div>', esc_attr( $keys['site'] ) );
 }
 
 /**

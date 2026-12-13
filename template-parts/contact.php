@@ -58,6 +58,7 @@ $tc10_privacy = get_privacy_policy_url();
 					?>
 				</label>
 			</p>
+			<?php tc10_turnstile_widget(); ?>
 			<button class="button" type="submit"><?php esc_html_e( 'Submit', 'tc10' ); ?></button>
 		</form>
 	</div>

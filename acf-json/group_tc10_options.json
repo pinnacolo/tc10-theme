@@ -77,6 +77,22 @@
             "required": 0
         },
         {
+            "key": "field_tc10_turnstile_site_key",
+            "label": "Anti-spam: Turnstile site key",
+            "name": "turnstile_site_key",
+            "type": "text",
+            "instructions": "From Cloudflare → Turnstile. Protects the contact and newsletter forms. Both keys are needed.",
+            "required": 0
+        },
+        {
+            "key": "field_tc10_turnstile_secret_key",
+            "label": "Anti-spam: Turnstile secret key",
+            "name": "turnstile_secret_key",
+            "type": "text",
+            "instructions": "Keep this private.",
+            "required": 0
+        },
+        {
             "key": "field_tc10_contact_consent",
             "label": "Consent text",
             "name": "contact_consent",
@@ -326,5 +342,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797000000
+    "modified": 1797170000
 }

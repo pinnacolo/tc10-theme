@@ -86,6 +86,7 @@ if ( ! isset( $args['contact'] ) || false !== $args['contact'] ) {
 							<input type="checkbox" id="newsletter-consent" name="consent" value="1" required>
 							<label for="newsletter-consent"><?php echo esc_html( tc10_option( 'newsletter_consent' ) ); ?></label>
 						</p>
+						<?php tc10_turnstile_widget(); ?>
 						<button class="button" type="submit"><?php esc_html_e( 'Subscribe', 'tc10' ); ?></button>
 					</form>
 				</div>

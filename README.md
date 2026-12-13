@@ -88,6 +88,8 @@ O site está em inglês. Quando os idiomas forem definidos:
 
 O contato e a newsletter enviam e-mail pelo `wp_mail()` para o endereço de **c10to settings**. Nada fica gravado no banco de dados. Se os e-mails não chegarem, crie uma conta de e-mail do domínio na Hostinger e configure o envio por SMTP (por exemplo com o plugin gratuito WP Mail SMTP).
 
+**Anti-spam**: além do campo invisível e do limite de 5 envios por hora, os dois formulários usam o Cloudflare Turnstile quando **c10to settings** tem a Site key e a Secret key. Sem as chaves, o Turnstile fica desligado.
+
 ## Versões e como voltar atrás
 
 - **Código**: a versão original, feita a partir do Figma, está guardada na branch `v1-figma` do GitHub. Para voltar a ela, na Hostinger → Git, troque a branch de `main` para `v1-figma` e reimplante. Para retomar a versão atual, volte para `main`.
